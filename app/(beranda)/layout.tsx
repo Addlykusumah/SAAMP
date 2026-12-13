@@ -1,0 +1,19 @@
+import "@fontsource/instrument-sans/600.css";
+import "@fontsource/instrument-sans/700.css";
+import "@fontsource/plus-jakarta-sans/400.css";
+import "@fontsource/plus-jakarta-sans/500.css";
+import "@fontsource/plus-jakarta-sans/600.css";
+import "@fontsource/plus-jakarta-sans/700.css";
+import "@fontsource/plus-jakarta-sans/800.css";
+import "@fontsource/red-hat-mono/500.css";
+import "material-symbols/outlined.css";
+import "@/styles/beranda.css";
+import type { ReactNode } from "react";
+
+export default function BerandaLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="id" className="scroll-smooth">
+      <body className="bg-light-surface text-light-on-surface font-body antialiased">{children}</body>
+    </html>
+  );
+}
