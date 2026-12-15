@@ -1,0 +1,547 @@
+<!DOCTYPE html><html class="light" lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dashboard Admin BEM &amp; HMJ - Portal Pengaduan Mahasiswa</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#1677ff',
+        'primary-hover': '#1989ff',
+        'on-primary': '#000000',
+        secondary: '#54606a',
+        neutral: '#f7f9fb',
+        accent: '#d9e2ff',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+        headline: ['"Plus Jakarta Sans"', 'sans-serif'],
+        title: ['"Plus Jakarta Sans"', 'sans-serif'],
+        body: ['"Inter"', 'sans-serif'],
+        label: ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head><body class="bg-neutral text-text-primary font-body text-body-md min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen"><aside class="hidden lg:flex flex-col justify-between w-64 shrink-0 bg-surface border-r border-border min-h-[1024px] p-5" data-stitch-vh="min-h-[1024px]===min-h-screen"><div class="space-y-6"><a href="../dashboard-admin/DashboardAdmin.html" class="flex items-center gap-3 px-1"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-sm shrink-0"><span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">admin_panel_settings</span></div><div class="min-w-0"><span data-design-text-token="body-md" class="block font-headline text-body-md font-bold text-text-primary leading-tight">Portal Pengaduan</span><span data-design-text-token="label-sm" class="block font-body text-label-sm text-text-secondary">Dashboard Admin</span></div></a><div class="p-3 rounded-xl bg-surface-dim border border-border space-y-2"><label for="admin-role-switcher" data-design-text-token="label-sm" class="block font-body text-label-sm font-semibold text-text-secondary">Unit Pengelola Aktif</label><select id="admin-role-switcher" class="w-full px-2.5 py-1.5 bg-surface border border-border rounded-lg font-body text-body-sm font-medium text-text-primary focus:outline-none focus:ring-2 focus:ring-primary"><option value="HMJ Teknologi Informasi">Admin HMJ Tek. Informasi</option><option value="BEM Kampus">Admin BEM Kampus</option><option value="HMJ Teknik Elektro">Admin HMJ Tek. Elektro</option></select></div><nav aria-label="Menu Admin" class="space-y-1"><a href="../dashboard-admin/DashboardAdmin.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-accent text-text-primary font-body text-body-sm font-semibold"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">inbox</span><span data-design-text-token="body-sm">Pengaduan Masuk</span></span><span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-body text-label-sm font-semibold tabular-nums">6</span></a><a href="../admin-statistik-transparansi/AdminStatistikTransparansi.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-text-primary font-body text-body-sm font-medium transition-colors"><span class="material-symbols-outlined text-title-lg">bar_chart</span><span data-design-text-token="body-sm">Statistik &amp; Transparansi</span></a><a href="../admin-kilas-berita/AdminKilasBerita.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-text-primary font-body text-body-sm font-medium transition-colors"><span class="material-symbols-outlined text-title-lg">newspaper</span><span data-design-text-token="body-sm">Kilas Berita</span></a><a href="../admin-kalender-pengingat/AdminKalenderPengingat.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-text-primary font-body text-body-sm font-medium transition-colors"><span class="material-symbols-outlined text-title-lg">calendar_month</span><span data-design-text-token="body-sm">Kalender &amp; Pengingat</span></a></nav></div><div class="pt-4 border-t border-border flex items-center justify-between gap-2"><div class="flex items-center gap-2.5 min-w-0"><div class="w-9 h-9 rounded-full bg-accent text-text-primary flex items-center justify-center font-headline text-body-sm font-bold shrink-0">
+          NM
+        </div><div class="min-w-0"><p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary truncate">Nayla Medan</p><p id="sidebar-role-caption" data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary truncate">Admin HMJ TI</p></div></div><a href="../pilih-login/PilihPeranLogin.html" aria-label="Keluar" class="p-2 rounded-lg text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors"><span class="material-symbols-outlined text-title-lg">logout</span></a></div></aside><div class="flex-1 flex flex-col min-w-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen"><header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-6 lg:px-8 flex items-center justify-between gap-4"><div class="flex items-center gap-3"><h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary">Kelola Pengaduan &amp; Disposisi</h1><span id="header-active-unit" data-design-text-token="label-sm" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent text-text-primary font-body text-label-sm font-semibold"><span class="material-symbols-outlined text-body-sm">verified</span><span>HMJ Teknologi Informasi</span></span></div><div class="flex items-center gap-3"><div class="relative hidden md:block w-64"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-body-md">search</span><input id="search-ticket" type="search" placeholder="Cari kode tiket atau judul..." class="w-full pl-9 pr-3 py-1.5 bg-surface-container border border-border rounded-lg font-body text-body-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-primary"></div><button type="button" aria-label="Notifikasi" class="relative p-2 rounded-lg bg-surface-container hover:bg-surface-dim text-text-secondary transition-colors"><span class="material-symbols-outlined text-title-lg">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span></button></div></header><main class="flex-1 p-6 lg:p-8 pb-24 space-y-6 max-w-7xl w-full mx-auto"><section aria-label="Ringkasan Statistik" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch"><div class="bg-surface rounded-xl border border-border p-5 flex flex-col justify-between gap-3"><div class="flex items-center justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Total Aduan Masuk</span><span class="w-9 h-9 rounded-lg bg-accent text-text-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg">inbox</span></span></div><div><p id="kpi-total-count" data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary tabular-nums">6</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-1">Sesuai daftar aduan aktif</p></div></div><div class="bg-surface rounded-xl border border-border p-5 flex flex-col justify-between gap-3"><div class="flex items-center justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Salah Tujuan (Perlu Alih)</span><span class="w-9 h-9 rounded-lg bg-error/15 text-text-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg">wrong_location</span></span></div><div><p id="kpi-wrong-count" data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary tabular-nums">2</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-1 text-balance">Terkonfirmasi salah tujuan, siap dialihkan</p></div></div><div class="bg-surface rounded-xl border border-border p-5 flex flex-col justify-between gap-3"><div class="flex items-center justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Sedang Diproses</span><span class="w-9 h-9 rounded-lg bg-surface-container text-text-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg">pending_actions</span></span></div><div><p id="kpi-process-count" data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary tabular-nums">3</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-1">Menunggu tindak lanjut unit</p></div></div><div class="bg-surface rounded-xl border border-border p-5 flex flex-col justify-between gap-3"><div class="flex items-center justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Berhasil Dialihkan</span><span class="w-9 h-9 rounded-lg bg-success/15 text-text-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg">swap_horiz</span></span></div><div><p id="kpi-redirected-count" data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary tabular-nums">1</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-1">Disposisi BEM ↔ HMJ</p></div></div></section><section id="pengalihan" class="bg-accent/50 border border-primary/20 rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"><div class="flex items-start gap-3.5"><div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0 mt-0.5"><span class="material-symbols-outlined text-title-lg">alt_route</span></div><div><h2 data-design-text-token="body-md" class="font-headline text-body-md font-bold text-text-primary">
+              Konfirmasi &amp; Pengalihan Aduan Salah Tujuan (BEM ↔ HMJ)
+            </h2><p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-1 max-w-3xl text-pretty">
+              Jika laporan mahasiswa seharusnya ditujukan ke <strong>BEM Kampus</strong> namun masuk ke <strong>HMJ</strong> (atau sebaliknya), ubah status aduan menjadi <strong>Salah Tujuan</strong> terlebih dahulu, lalu klik <strong>Alihkan</strong> untuk meneruskan tiket ke unit berwenang.
+            </p></div></div><button id="btn-filter-wrong" type="button" class="shrink-0 px-4 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-semibold transition-colors inline-flex items-center gap-2"><span class="material-symbols-outlined text-body-md">filter_list</span><span data-design-text-token="body-sm">Tampilkan Salah Tujuan</span></button></section><section class="bg-surface rounded-xl border border-border shadow-sm overflow-hidden"><div class="px-5 py-4 border-b border-border flex flex-col md:flex-row md:items-center justify-between gap-4"><div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Status Pengaduan"><button type="button" data-filter="all" class="filter-tab px-3.5 py-1.5 rounded-lg bg-primary text-on-primary font-body text-body-sm font-semibold transition-colors">Semua (<span id="count-all">6</span>)</button><button type="button" data-filter="wrong" class="filter-tab px-3.5 py-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary font-body text-body-sm font-medium transition-colors">Salah Tujuan (<span id="count-wrong">2</span>)</button><button type="button" data-filter="process" class="filter-tab px-3.5 py-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary font-body text-body-sm font-medium transition-colors">Diproses (<span id="count-process">3</span>)</button><button type="button" data-filter="redirected" class="filter-tab px-3.5 py-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary font-body text-body-sm font-medium transition-colors">Dialihkan (<span id="count-redirected">1</span>)</button></div><div class="flex items-center gap-2"><label for="category-filter" class="sr-only">Filter Kategori</label><select id="category-filter" class="px-3 py-1.5 bg-surface-container border border-border rounded-lg font-body text-body-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-primary"><option value="all">Semua Kategori</option><option value="Keuangan &amp; UKT">Keuangan &amp; UKT</option><option value="Fasilitas Kampus">Fasilitas Kampus</option><option value="Akademik Jurusan">Akademik Jurusan</option></select></div></div><div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="bg-surface-dim border-b border-border"><th class="py-3 px-3.5 font-body text-label-sm font-semibold text-text-secondary">Kode &amp; Tanggal</th><th class="py-3 px-3.5 font-body text-label-sm font-semibold text-text-secondary">Judul Aduan &amp; Kategori</th><th class="py-3 px-3.5 font-body text-label-sm font-semibold text-text-secondary">Pelapor</th><th class="py-3 px-3.5 font-body text-label-sm font-semibold text-text-secondary">Tujuan Saat Ini</th><th class="py-3 px-3.5 font-body text-label-sm font-semibold text-text-secondary">Status Aduan</th><th class="py-3 px-3.5 font-body text-label-sm font-semibold text-text-secondary text-right">Aksi Admin</th></tr></thead><tbody id="tickets-tbody" class="divide-y divide-border"><tr class="ticket-row hover:bg-surface-dim/60 transition-colors" data-status="wrong" data-category="Keuangan &amp; UKT" data-id="ADU-2026-0842" data-date="12 Des 2026" data-title="Pengajuan Banding UKT &amp; Beasiswa Semester Genap" data-current="HMJ Teknologi Informasi" data-prodi="Teknologi Informasi / D-IV Teknik Informatika" data-reporter="Radif Hidayatullah" data-nim="2341720041" data-anon="false" data-desc="Saya mengajukan permohonan peninjauan ulang golongan UKT untuk semester genap karena orang tua mengalami penurunan penghasilan sejak bulan lalu. Berkas surat keterangan penghasilan dan rekening listrik sudah dilampirkan untuk diproses oleh pihak terkait." data-attachments="surat-penghasilan.pdf (540 KB)|slip-ukt-lama.jpg (1.2 MB)" data-suggested="BEM Kampus"><td class="py-4 px-3.5 align-top whitespace-nowrap"><p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary tabular-nums">#ADU-2026-0842</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-0.5 tabular-nums">12 Des 2026</p></td><td class="py-4 px-3.5 align-top max-w-xs"><p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary">Pengajuan Banding UKT &amp; Beasiswa Semester Genap</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-0.5">Keuangan &amp; UKT · Seharusnya ke BEM Kampus</p></td><td class="py-4 px-3.5 align-top"><p data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary">Radif Hidayatullah</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary tabular-nums">2341720041</p></td><td class="py-4 px-3.5 align-top whitespace-nowrap"><span class="dest-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error/15 text-text-primary border border-error/30 font-body text-label-sm font-semibold">
+                    HMJ Tek. Informasi
+                  </span></td><td class="py-4 px-3.5 align-top whitespace-nowrap"><select aria-label="Ubah status ADU-2026-0842" class="status-select px-2.5 py-1 rounded-lg bg-error/15 text-text-primary border border-error/30 font-body text-label-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary"><option value="process">Diproses</option><option value="wrong" selected>Salah Tujuan</option><option value="done">Selesai</option></select></td><td class="py-4 px-3.5 align-top text-right"><div class="action-cell flex flex-wrap items-center justify-end gap-1.5"><button type="button" class="btn-redirect px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-label-sm font-semibold transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">swap_horiz</span><span>Alihkan</span></button><button type="button" class="btn-chat px-2.5 py-1.5 rounded-lg bg-accent hover:bg-primary/20 text-text-primary font-body text-label-sm font-semibold transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">forum</span><span>Chat</span></button><button type="button" class="btn-detail px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-dim text-text-primary border border-border font-body text-label-sm font-medium transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">visibility</span><span>Lihat Detail</span></button></div></td></tr><tr class="ticket-row hover:bg-surface-dim/60 transition-colors" data-status="wrong" data-category="Fasilitas Kampus" data-id="ADU-2026-0839" data-date="11 Des 2026" data-title="Lampu Parkiran Utama Gedung Sipil Padam" data-current="HMJ Teknologi Informasi" data-prodi="Umum Kampus / Area Parkir Utama" data-reporter="Anonim" data-nim="Identitas Terlindungi" data-anon="true" data-desc="Tiga titik lampu penerangan di area parkiran utama dekat Gedung Sipil sudah padam sejak empat hari terakhir. Kondisi ini membuat mahasiswa yang pulang kuliah sore atau malam hari kesulitan dan rawan keamanan." data-attachments="foto-parkiran-malam.jpg (2.1 MB)" data-suggested="BEM Kampus"><td class="py-4 px-3.5 align-top whitespace-nowrap"><p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary tabular-nums">#ADU-2026-0839</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-0.5 tabular-nums">11 Des 2026</p></td><td class="py-4 px-3.5 align-top max-w-xs"><p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary">Lampu Parkiran Utama Gedung Sipil Padam</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-0.5">Fasilitas Kampus · Wewenang BEM Kampus</p></td><td class="py-4 px-3.5 align-top"><p data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary">Anonim</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary">Identitas Terlindungi</p></td><td class="py-4 px-3.5 align-top whitespace-nowrap"><span class="dest-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error/15 text-text-primary border border-error/30 font-body text-label-sm font-semibold">
+                    HMJ Tek. Informasi
+                  </span></td><td class="py-4 px-3.5 align-top whitespace-nowrap"><select aria-label="Ubah status ADU-2026-0839" class="status-select px-3 py-1.5 rounded-lg bg-error/15 text-text-primary border border-error/30 font-body text-label-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary"><option value="process">Diproses</option><option value="wrong" selected>Salah Tujuan</option><option value="done">Selesai</option></select></td><td class="py-4 px-3.5 align-top text-right"><div class="action-cell flex flex-wrap items-center justify-end gap-1.5"><button type="button" class="btn-redirect px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-label-sm font-semibold transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">swap_horiz</span><span>Alihkan</span></button><button type="button" class="btn-chat px-2.5 py-1.5 rounded-lg bg-accent hover:bg-primary/20 text-text-primary font-body text-label-sm font-semibold transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">forum</span><span>Chat</span></button><button type="button" class="btn-detail px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-dim text-text-primary border border-border font-body text-label-sm font-medium transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">visibility</span><span>Lihat Detail</span></button></div></td></tr><tr class="ticket-row hover:bg-surface-dim/60 transition-colors" data-status="process" data-category="Akademik Jurusan" data-id="ADU-2026-0835" data-date="10 Des 2026" data-title="Osiloskop Lab Jaringan Listrik Rusak" data-current="HMJ Teknologi Informasi" data-prodi="Teknik Elektro / D-IV Teknik Elektronika" data-reporter="Bagus Santoso" data-nim="2431120018" data-anon="false" data-desc="Dua unit osiloskop di meja praktikum 3 dan 4 Lab Jaringan Listrik tidak menampilkan gelombang dengan stabil dan tombol kalibrasinya macet saat digunakan praktikum minggu ini." data-attachments="foto-osiloskop.jpg (1.5 MB)|berita-acara-lab.pdf (310 KB)" data-suggested="HMJ Teknik Elektro"><td class="py-4 px-3.5 align-top whitespace-nowrap"><p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary tabular-nums">#ADU-2026-0835</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-0.5 tabular-nums">10 Des 2026</p></td><td class="py-4 px-3.5 align-top max-w-xs"><p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary">Osiloskop Lab Jaringan Listrik Rusak</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-0.5">Akademik Jurusan · Terindikasi HMJ Teknik Elektro</p></td><td class="py-4 px-3.5 align-top"><p data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary">Bagus Santoso</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary tabular-nums">2431120018</p></td><td class="py-4 px-3.5 align-top whitespace-nowrap"><span class="dest-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent text-text-primary font-body text-label-sm font-semibold">
+                    HMJ Tek. Informasi
+                  </span></td><td class="py-4 px-3.5 align-top whitespace-nowrap"><select aria-label="Ubah status ADU-2026-0835" class="status-select px-3 py-1.5 rounded-lg bg-accent text-text-primary border border-primary/20 font-body text-label-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary"><option value="process" selected>Diproses</option><option value="wrong">Salah Tujuan</option><option value="done">Selesai</option></select></td><td class="py-4 px-3.5 align-top text-right"><div class="action-cell flex flex-wrap items-center justify-end gap-1.5"><button type="button" hidden class="btn-redirect px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-label-sm font-semibold transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">swap_horiz</span><span>Alihkan</span></button><button type="button" class="btn-chat px-2.5 py-1.5 rounded-lg bg-accent hover:bg-primary/20 text-text-primary font-body text-label-sm font-semibold transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">forum</span><span>Chat</span></button><button type="button" class="btn-detail px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-dim text-text-primary border border-border font-body text-label-sm font-medium transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">visibility</span><span>Lihat Detail</span></button></div></td></tr><tr class="ticket-row hover:bg-surface-dim/60 transition-colors" data-status="process" data-category="Akademik Jurusan" data-id="ADU-2026-0831" data-date="09 Des 2026" data-title="Jadwal Pengganti Praktikum Basis Data Bentrok" data-current="HMJ Teknologi Informasi" data-prodi="Teknologi Informasi / D-IV Teknik Informatika" data-reporter="Almira Sawojajar" data-nim="2341720119" data-anon="false" data-desc="Jadwal pengganti praktikum Basis Data kelas TI-2C pada hari Kamis pukul 13.00 WIB bentrok dengan mata kuliah Jaringan Komputer. Mohon koordinasi penjadwalan ulang dengan dosen pengampu." data-attachments="jadwal-krs-ti2c.pdf (280 KB)" data-suggested="HMJ Teknologi Informasi"><td class="py-4 px-3.5 align-top whitespace-nowrap"><p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary tabular-nums">#ADU-2026-0831</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-0.5 tabular-nums">09 Des 2026</p></td><td class="py-4 px-3.5 align-top max-w-xs"><p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary">Jadwal Pengganti Praktikum Basis Data Bentrok</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-0.5">Akademik Jurusan</p></td><td class="py-4 px-3.5 align-top"><p data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary">Almira Sawojajar</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary tabular-nums">2341720119</p></td><td class="py-4 px-3.5 align-top whitespace-nowrap"><span class="dest-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent text-text-primary font-body text-label-sm font-semibold">
+                    HMJ Tek. Informasi
+                  </span></td><td class="py-4 px-3.5 align-top whitespace-nowrap"><select aria-label="Ubah status ADU-2026-0831" class="status-select px-3 py-1.5 rounded-lg bg-accent text-text-primary border border-primary/20 font-body text-label-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary"><option value="process" selected>Diproses</option><option value="wrong">Salah Tujuan</option><option value="done">Selesai</option></select></td><td class="py-4 px-3.5 align-top text-right"><div class="action-cell flex flex-wrap items-center justify-end gap-1.5"><button type="button" hidden class="btn-redirect px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-label-sm font-semibold transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">swap_horiz</span><span>Alihkan</span></button><button type="button" class="btn-chat px-2.5 py-1.5 rounded-lg bg-accent hover:bg-primary/20 text-text-primary font-body text-label-sm font-semibold transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">forum</span><span>Chat</span></button><button type="button" class="btn-detail px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-dim text-text-primary border border-border font-body text-label-sm font-medium transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">visibility</span><span>Lihat Detail</span></button></div></td></tr><tr class="ticket-row hover:bg-surface-dim/60 transition-colors" data-status="process" data-category="Fasilitas Kampus" data-id="ADU-2026-0828" data-date="08 Des 2026" data-title="AC Ruang Lab Jaringan Lantai 7 Tidak Dingin" data-current="HMJ Teknologi Informasi" data-prodi="Teknologi Informasi / Gedung Sipil Lt. 7" data-reporter="Anonim" data-nim="Identitas Terlindungi" data-anon="true" data-desc="Sejak minggu lalu, dua unit AC di ruang Lab Jaringan lantai 7 tidak mengeluarkan udara dingin sehingga suhu ruangan menjadi sangat panas dan mengganggu konsentrasi praktikum mahasiswa." data-attachments="foto-ac-lab7.jpg (1.8 MB)|surat-keterangan.pdf (420 KB)" data-suggested="HMJ Teknologi Informasi"><td class="py-4 px-3.5 align-top whitespace-nowrap"><p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary tabular-nums">#ADU-2026-0828</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-0.5 tabular-nums">08 Des 2026</p></td><td class="py-4 px-3.5 align-top max-w-xs"><p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary">AC Ruang Lab Jaringan Lantai 7 Tidak Dingin</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-0.5">Fasilitas Kampus</p></td><td class="py-4 px-3.5 align-top"><p data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary">Anonim</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary">Identitas Terlindungi</p></td><td class="py-4 px-3.5 align-top whitespace-nowrap"><span class="dest-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent text-text-primary font-body text-label-sm font-semibold">
+                    HMJ Tek. Informasi
+                  </span></td><td class="py-4 px-3.5 align-top whitespace-nowrap"><select aria-label="Ubah status ADU-2026-0828" class="status-select px-3 py-1.5 rounded-lg bg-accent text-text-primary border border-primary/20 font-body text-label-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary"><option value="process" selected>Diproses</option><option value="wrong">Salah Tujuan</option><option value="done">Selesai</option></select></td><td class="py-4 px-3.5 align-top text-right"><div class="action-cell flex flex-wrap items-center justify-end gap-1.5"><button type="button" hidden class="btn-redirect px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-label-sm font-semibold transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">swap_horiz</span><span>Alihkan</span></button><button type="button" class="btn-chat px-2.5 py-1.5 rounded-lg bg-accent hover:bg-primary/20 text-text-primary font-body text-label-sm font-semibold transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">forum</span><span>Chat</span></button><button type="button" class="btn-detail px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-dim text-text-primary border border-border font-body text-label-sm font-medium transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">visibility</span><span>Lihat Detail</span></button></div></td></tr><tr class="ticket-row hover:bg-surface-dim/60 transition-colors" data-status="redirected" data-category="Keuangan &amp; UKT" data-id="ADU-2026-0820" data-date="07 Des 2026" data-title="Keterlambatan Pencairan Beasiswa KIP-Kuliah" data-current="BEM Kampus" data-prodi="Teknologi Informasi / D-IV Sistem Informasi Bisnis" data-reporter="Dimas Saputra" data-nim="2241720095" data-anon="false" data-desc="Dana biaya hidup KIP-Kuliah untuk mahasiswa angkatan 2022 belum cair hingga pertengahan bulan Desember. Mohon advokasi dari BEM Kampus ke bagian Kemahasiswaan." data-attachments="bukti-status-kipk.png (890 KB)" data-suggested="BEM Kampus"><td class="py-4 px-3.5 align-top whitespace-nowrap"><p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary tabular-nums">#ADU-2026-0820</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-0.5 tabular-nums">07 Des 2026</p></td><td class="py-4 px-3.5 align-top max-w-xs"><p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary">Keterlambatan Pencairan Beasiswa KIP-Kuliah</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-0.5">Keuangan &amp; UKT · Dialihkan dari HMJ TI</p></td><td class="py-4 px-3.5 align-top"><p data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary">Dimas Saputra</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary tabular-nums">2241720095</p></td><td class="py-4 px-3.5 align-top whitespace-nowrap"><span class="dest-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success/15 text-text-primary border border-success/30 font-body text-label-sm font-semibold">
+                    BEM Kampus
+                  </span></td><td class="py-4 px-3.5 align-top whitespace-nowrap"><span class="status-badge inline-flex items-center px-2.5 py-1 rounded-full bg-success/15 text-text-primary border border-success/30 font-body text-label-sm font-medium">
+                    Dialihkan ke BEM
+                  </span></td><td class="py-4 px-3.5 align-top text-right"><div class="action-cell flex flex-wrap items-center justify-end gap-1.5"><button type="button" class="btn-chat px-2.5 py-1.5 rounded-lg bg-accent hover:bg-primary/20 text-text-primary font-body text-label-sm font-semibold transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">forum</span><span>Chat</span></button><button type="button" class="btn-detail px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-dim text-text-primary border border-border font-body text-label-sm font-medium transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">visibility</span><span>Lihat Detail</span></button></div></td></tr></tbody></table></div></section></main></div><div id="detail-modal" hidden class="fixed inset-0 z-50 bg-text-primary/40 flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title"><div class="bg-surface rounded-xl border border-border shadow-xl w-full max-w-3xl my-8 overflow-hidden"><div class="px-6 py-4 border-b border-border flex items-center justify-between gap-4 bg-surface-dim"><div class="flex items-center gap-3 min-w-0"><div class="w-9 h-9 rounded-lg bg-accent text-text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-lg">assignment</span></div><div class="min-w-0"><div class="flex items-center gap-2 flex-wrap"><h3 id="detail-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary">Detail Laporan Pengaduan</h3><span id="detail-ticket-id" class="px-2.5 py-0.5 rounded-full bg-accent text-text-primary font-body text-label-sm font-semibold tabular-nums">#ADU-2026-0842</span></div><p id="detail-ticket-date" class="font-body text-label-sm text-text-secondary">Dikirim pada 12 Des 2026</p></div></div><button id="detail-modal-close" type="button" aria-label="Tutup detail laporan" class="p-1.5 rounded-lg text-text-secondary hover:bg-surface-container transition-colors shrink-0"><span class="material-symbols-outlined text-title-lg">close</span></button></div><div class="p-6 space-y-5 max-h-[768px] overflow-y-auto" data-stitch-vh="max-h-[768px]===max-h-[75vh]"><div class="bg-surface-dim rounded-xl p-5 border border-border"><div class="flex items-center gap-2.5 mb-4"><div class="w-8 h-8 rounded-lg bg-accent text-text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-md">account_balance</span></div><div><span class="block font-body text-label-sm font-semibold text-text-secondary">BAGIAN 1</span><h4 class="font-headline text-body-md font-bold text-text-primary">Tujuan Pengaduan</h4></div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3.5"><div class="bg-surface rounded-lg p-3.5 border border-border"><span class="block font-body text-label-sm text-text-secondary mb-1">Tujuan</span><span id="detail-dest" class="block font-body text-body-sm font-semibold text-text-primary">HMJ Teknologi Informasi</span></div><div class="bg-surface rounded-lg p-3.5 border border-border"><span class="block font-body text-label-sm text-text-secondary mb-1">Jurusan / Program Studi</span><span id="detail-prodi" class="block font-body text-body-sm font-semibold text-text-primary">Teknologi Informasi / D-IV Teknik Informatika</span></div></div></div><div class="bg-surface-dim rounded-xl p-5 border border-border"><div class="flex items-center gap-2.5 mb-4"><div class="w-8 h-8 rounded-lg bg-accent text-text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-md">category</span></div><div><span class="block font-body text-label-sm font-semibold text-text-secondary">BAGIAN 2</span><h4 class="font-headline text-body-md font-bold text-text-primary">Kategori Pengaduan</h4></div></div><div class="bg-surface rounded-lg p-3.5 border border-border"><span class="block font-body text-label-sm text-text-secondary mb-1">Kategori Terpilih</span><span class="inline-flex items-center gap-2 font-body text-body-sm font-semibold text-text-primary"><span class="w-2 h-2 rounded-full bg-primary"></span><span id="detail-category">Keuangan &amp; UKT</span></span></div></div><div class="bg-surface-dim rounded-xl p-5 border border-border"><div class="flex items-center gap-2.5 mb-4"><div class="w-8 h-8 rounded-lg bg-accent text-text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-md">description</span></div><div><span class="block font-body text-label-sm font-semibold text-text-secondary">BAGIAN 3</span><h4 class="font-headline text-body-md font-bold text-text-primary">Detail Pengaduan</h4></div></div><div class="space-y-3.5"><div class="grid grid-cols-1 md:grid-cols-2 gap-3.5"><div class="bg-surface rounded-lg p-3.5 border border-border"><span class="block font-body text-label-sm text-text-secondary mb-1">Judul Pengaduan</span><span id="detail-title" class="block font-body text-body-sm font-semibold text-text-primary">Pengajuan Banding UKT &amp; Beasiswa Semester Genap</span></div><div class="bg-surface rounded-lg p-3.5 border border-border"><span class="block font-body text-label-sm text-text-secondary mb-1">Identitas Pelapor</span><div id="detail-reporter-wrap" class="font-body text-body-sm font-semibold text-text-primary">
+                  Radif Hidayatullah (2341720041)
+                </div></div></div><div class="bg-surface rounded-lg p-4 border border-border"><span class="block font-body text-label-sm text-text-secondary mb-1.5">Uraian Permasalahan</span><p id="detail-desc" class="font-body text-body-sm text-text-primary leading-relaxed"></p></div></div></div><div class="bg-surface-dim rounded-xl p-5 border border-border"><div class="flex items-center justify-between mb-4"><div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-lg bg-accent text-text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-md">attach_file</span></div><div><span class="block font-body text-label-sm font-semibold text-text-secondary">BAGIAN 4</span><h4 class="font-headline text-body-md font-bold text-text-primary">Lampiran Bukti</h4></div></div><span id="detail-att-count" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent text-text-primary font-body text-label-sm font-semibold">Total: 2 Lampiran</span></div><div id="detail-attachments-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div></div><div class="bg-surface-dim rounded-xl p-5 border border-border"><div class="flex items-center justify-between gap-2 mb-4"><div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-lg bg-accent text-text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-md">forum</span></div><div><span class="block font-body text-label-sm font-semibold text-text-secondary">BAGIAN 5</span><h4 class="font-headline text-body-md font-bold text-text-primary">Balasan &amp; Chat Pelapor</h4></div></div><span id="detail-chat-privacy" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent text-text-primary font-body text-label-sm font-semibold"><span class="material-symbols-outlined text-body-sm">lock</span><span>Sinkron ke Lacak Status</span></span></div><div id="detail-chat-messages" class="space-y-3 max-h-60 overflow-y-auto pr-1 mb-4"></div><form id="detail-chat-form" class="flex gap-2 pt-3 border-t border-border"><input id="detail-chat-input" type="text" required placeholder="Tulis balasan untuk pelapor..." class="flex-1 px-3.5 py-2 rounded-lg bg-surface border border-border font-body text-body-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-primary"><button type="submit" class="px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-semibold transition-colors inline-flex items-center gap-1.5 shrink-0"><span>Kirim</span><span class="material-symbols-outlined text-body-md">send</span></button></form></div></div><div class="px-6 py-4 border-t border-border bg-surface-dim flex items-center justify-between gap-3"><span id="detail-status-pill" class="px-3 py-1 rounded-full bg-accent text-text-primary font-body text-label-sm font-semibold">Status: Diproses</span><div class="flex items-center gap-2.5"><button id="detail-btn-redirect" type="button" hidden class="px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-semibold transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-md">swap_horiz</span><span>Alihkan Tujuan</span></button><button id="detail-modal-close-btn" type="button" class="px-4 py-2 rounded-lg bg-surface hover:bg-surface-container text-text-primary border border-border font-body text-body-sm font-medium transition-colors">
+            Tutup
+          </button></div></div></div></div><div id="redirect-modal" hidden class="fixed inset-0 z-50 bg-text-primary/40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="bg-surface rounded-xl border border-border shadow-xl w-full max-w-lg overflow-hidden"><div class="px-6 py-4 border-b border-border flex items-center justify-between"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-text-primary text-title-lg">swap_horiz</span><h3 id="modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary">Alihkan Tujuan Aduan</h3></div><button id="modal-close" type="button" aria-label="Tutup modal" class="p-1.5 rounded-lg text-text-secondary hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-title-lg">close</span></button></div><form id="redirect-form" class="p-6 space-y-5"><div class="p-3.5 rounded-lg bg-surface-dim border border-border space-y-1"><div class="flex items-center justify-between"><span id="modal-ticket-id" data-design-text-token="label-sm" class="font-body text-label-sm font-semibold text-text-primary tabular-nums">#ADU-2026-0842</span><span data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary">Tujuan Awal: <strong id="modal-current-dest" class="text-text-primary">HMJ Teknologi Informasi</strong></span></div><p id="modal-ticket-title" data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary">Pengajuan Banding UKT &amp; Beasiswa Semester Genap</p></div><div class="space-y-2.5"><label data-design-text-token="body-sm" class="block font-body text-body-sm font-semibold text-text-primary">Arahkan Aduan Ke:</label><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><label class="flex items-start gap-2.5 p-3 rounded-lg border border-border bg-surface-dim cursor-pointer hover:border-primary"><input type="radio" name="target-type" value="BEM Kampus" checked class="mt-0.5 text-primary focus:ring-primary"><div><span data-design-text-token="body-sm" class="block font-body text-body-sm font-semibold text-text-primary">BEM Kampus</span><span data-design-text-token="label-sm" class="block font-body text-label-sm text-text-secondary">Tingkat pusat / umum</span></div></label><label class="flex items-start gap-2.5 p-3 rounded-lg border border-border bg-surface-dim cursor-pointer hover:border-primary"><input type="radio" name="target-type" value="HMJ" class="mt-0.5 text-primary focus:ring-primary"><div><span data-design-text-token="body-sm" class="block font-body text-body-sm font-semibold text-text-primary">HMJ Lainnya</span><span data-design-text-token="label-sm" class="block font-body text-label-sm text-text-secondary">Tingkat jurusan / prodi</span></div></label></div><div id="hmj-target-wrap" hidden class="pt-1"><label for="modal-hmj-select" data-design-text-token="label-sm" class="block font-body text-label-sm font-medium text-text-primary mb-1">Pilih HMJ Tujuan</label><select id="modal-hmj-select" class="w-full px-3 py-2 bg-surface-container border border-border rounded-lg font-body text-body-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-primary"><option value="HMJ Teknik Elektro">HMJ Teknik Elektro</option><option value="HMJ Teknik Mesin">HMJ Teknik Mesin</option><option value="HMJ Akuntansi">HMJ Akuntansi</option><option value="HMJ Administrasi Niaga">HMJ Administrasi Niaga</option><option value="HMJ Teknologi Informasi">HMJ Teknologi Informasi</option></select></div></div><div class="space-y-2"><label for="redirect-reason" data-design-text-token="body-sm" class="block font-body text-body-sm font-semibold text-text-primary">Catatan / Alasan Pengalihan</label><div class="flex flex-wrap gap-1.5"><button type="button" class="preset-reason px-2.5 py-1 rounded-full bg-surface-container hover:bg-accent text-text-secondary hover:text-text-primary font-body text-label-sm transition-colors">Wewenang BEM Kampus</button><button type="button" class="preset-reason px-2.5 py-1 rounded-full bg-surface-container hover:bg-accent text-text-secondary hover:text-text-primary font-body text-label-sm transition-colors">Ranah Akademik Jurusan</button></div><textarea id="redirect-reason" rows="3" required placeholder="Jelaskan alasan pengalihan agar pelapor dan admin tujuan mengetahui konteksnya..." class="w-full px-3 py-2 bg-surface-container border border-border rounded-lg font-body text-body-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-primary">Aduan ini berkaitan dengan kebijakan tingkat kampus yang merupakan wewenang BEM Kampus.</textarea></div><label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" checked class="rounded text-primary focus:ring-primary"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Kirim notifikasi otomatis ke pelapor &amp; admin tujuan baru</span></label><div class="pt-2 flex items-center justify-end gap-3 border-t border-border"><button id="modal-cancel" type="button" class="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-dim text-text-primary border border-border font-body text-body-sm font-medium transition-colors">
+            Batal
+          </button><button type="submit" class="px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-semibold transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-md">send</span><span>Konfirmasi &amp; Alihkan</span></button></div></form></div></div><div id="chat-modal" hidden class="fixed inset-0 z-50 bg-text-primary/40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="chat-modal-title"><div class="bg-surface rounded-xl border border-border shadow-xl w-full max-w-xl overflow-hidden flex flex-col"><div class="px-6 py-4 border-b border-border bg-surface-dim flex items-center justify-between gap-4"><div class="flex items-center gap-3 min-w-0"><div class="w-9 h-9 rounded-lg bg-accent text-text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-lg">forum</span></div><div class="min-w-0"><div class="flex items-center gap-2 flex-wrap"><h3 id="chat-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary">Balasan &amp; Chat Pelapor</h3><span id="chat-ticket-id" class="px-2.5 py-0.5 rounded-full bg-accent text-text-primary font-body text-label-sm font-semibold tabular-nums">#ADU-2026-0839</span></div><p id="chat-ticket-subtitle" class="font-body text-label-sm text-text-secondary truncate">Pelapor: Anonim · Identitas Terlindungi</p></div></div><button id="chat-modal-close" type="button" aria-label="Tutup chat" class="p-1.5 rounded-lg text-text-secondary hover:bg-surface-container transition-colors shrink-0"><span class="material-symbols-outlined text-title-lg">close</span></button></div><div class="p-5 bg-surface-dim/50 border-b border-border flex items-center justify-between gap-3"><p id="chat-ticket-subject" class="font-body text-body-sm font-semibold text-text-primary truncate">Lampu Parkiran Utama Gedung Sipil Padam</p><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent text-text-primary font-body text-label-sm font-semibold shrink-0"><span class="material-symbols-outlined text-body-sm">lock</span><span>Balasan Anonim</span></span></div><div id="chat-modal-messages" class="p-6 space-y-3.5 max-h-80 overflow-y-auto bg-surface"></div><form id="chat-modal-form" class="p-4 border-t border-border bg-surface-dim flex items-center gap-2.5"><input id="chat-modal-input" type="text" required placeholder="Tulis balasan untuk pelapor (tampil di Lacak Status)..." class="flex-1 px-3.5 py-2.5 rounded-lg bg-surface border border-border font-body text-body-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-primary"><button type="submit" class="px-4 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-semibold transition-colors inline-flex items-center gap-1.5 shrink-0"><span>Kirim Balasan</span><span class="material-symbols-outlined text-body-md">send</span></button></form></div></div><div id="toast-banner" hidden class="fixed bottom-6 right-6 z-50 bg-text-primary text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3"><span class="material-symbols-outlined text-success text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span><span id="toast-text" data-design-text-token="body-sm" class="font-body text-body-sm font-medium">Aduan berhasil dialihkan.</span></div>
+  <script>
+    var activeRow = null;
+    var modal = document.getElementById('redirect-modal');
+    var hmjWrap = document.getElementById('hmj-target-wrap');
+    var modalHmjSelect = document.getElementById('modal-hmj-select');
+    var reasonInput = document.getElementById('redirect-reason');
+
+    function showToast(message) {
+      var toast = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = message;
+      toast.hidden = false;
+      setTimeout(function () {
+        toast.hidden = true;
+      }, 3500);
+    }
+
+    function syncCounts() {
+      var rows = document.querySelectorAll('.ticket-row');
+      var counts = { all: 0, wrong: 0, process: 0, redirected: 0 };
+      rows.forEach(function (r) {
+        counts.all += 1;
+        var st = r.dataset.status;
+        if (st === 'wrong') counts.wrong += 1;
+        else if (st === 'process') counts.process += 1;
+        else if (st === 'redirected') counts.redirected += 1;
+      });
+      document.getElementById('count-all').textContent = counts.all;
+      document.getElementById('count-wrong').textContent = counts.wrong;
+      document.getElementById('count-process').textContent = counts.process;
+      document.getElementById('count-redirected').textContent = counts.redirected;
+      document.getElementById('kpi-total-count').textContent = counts.all;
+      document.getElementById('kpi-wrong-count').textContent = counts.wrong;
+      document.getElementById('kpi-process-count').textContent = counts.process;
+      document.getElementById('kpi-redirected-count').textContent = counts.redirected;
+    }
+
+    function updateRowStatus(row, newStatus) {
+      row.dataset.status = newStatus;
+      var selectEl = row.querySelector('.status-select');
+      var destBadge = row.querySelector('.dest-badge');
+      var redirectBtn = row.querySelector('.btn-redirect');
+
+      if (selectEl) {
+        selectEl.value = newStatus;
+        if (newStatus === 'wrong') {
+          selectEl.className = 'status-select px-3 py-1.5 rounded-lg bg-error/15 text-text-primary border border-error/30 font-body text-label-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary';
+          destBadge.className = 'dest-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error/15 text-text-primary border border-error/30 font-body text-label-sm font-semibold';
+        } else if (newStatus === 'done') {
+          selectEl.className = 'status-select px-3 py-1.5 rounded-lg bg-success/15 text-text-primary border border-success/30 font-body text-label-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary';
+          destBadge.className = 'dest-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success/15 text-text-primary border border-success/30 font-body text-label-sm font-semibold';
+        } else {
+          selectEl.className = 'status-select px-3 py-1.5 rounded-lg bg-accent text-text-primary border border-primary/20 font-body text-label-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary';
+          destBadge.className = 'dest-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent text-text-primary font-body text-label-sm font-semibold';
+        }
+      }
+
+      if (redirectBtn) {
+        redirectBtn.hidden = newStatus !== 'wrong';
+      }
+
+      syncCounts();
+      applyFilters();
+    }
+
+    // Role switcher in sidebar
+    document.getElementById('admin-role-switcher').addEventListener('change', function (e) {
+      var val = e.target.value;
+      document.getElementById('header-active-unit').querySelector('span:last-child').textContent = val;
+      document.getElementById('sidebar-role-caption').textContent = 'Admin ' + val;
+    });
+
+    // Inline status change
+    document.querySelectorAll('.status-select').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        var row = sel.closest('.ticket-row');
+        updateRowStatus(row, sel.value);
+        if (sel.value === 'wrong') {
+          showToast('Tiket #' + row.dataset.id + ' dikonfirmasi Salah Tujuan. Klik Alihkan untuk meneruskan.');
+        } else if (sel.value === 'done') {
+          showToast('Tiket #' + row.dataset.id + ' ditandai Selesai.');
+        }
+      });
+    });
+
+    // Detail Laporan Modal (Langkah 4 structure)
+    var detailModal = document.getElementById('detail-modal');
+    var detailActiveRow = null;
+
+    function openDetailModal(row) {
+      detailActiveRow = row;
+      document.getElementById('detail-ticket-id').textContent = '#' + row.dataset.id;
+      document.getElementById('detail-ticket-date').textContent = 'Dikirim pada ' + (row.dataset.date || '12 Des 2026');
+      document.getElementById('detail-dest').textContent = row.dataset.current;
+      document.getElementById('detail-prodi').textContent = row.dataset.prodi || '-';
+      document.getElementById('detail-category').textContent = row.dataset.category;
+      document.getElementById('detail-title').textContent = row.dataset.title;
+      document.getElementById('detail-desc').textContent = row.dataset.desc || '';
+
+      var reporterWrap = document.getElementById('detail-reporter-wrap');
+      if (row.dataset.anon === 'true') {
+        reporterWrap.innerHTML = '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent text-text-primary font-body text-label-sm font-semibold"><span class="material-symbols-outlined text-body-sm">visibility_off</span>Anonim — Identitas Terlindungi</span>';
+      } else {
+        reporterWrap.textContent = row.dataset.reporter + ' (' + row.dataset.nim + ')';
+      }
+
+      var attListEl = document.getElementById('detail-attachments-list');
+      attListEl.innerHTML = '';
+      var rawAtts = (row.dataset.attachments || '').split('|').filter(Boolean);
+      document.getElementById('detail-att-count').textContent = 'Total: ' + rawAtts.length + ' Lampiran';
+
+      rawAtts.forEach(function (item) {
+        var match = item.match(/^(.*)\s+\(([^)]+)\)$/);
+        var fileName = match ? match[1] : item;
+        var fileSize = match ? match[2] : '';
+        var isPdf = fileName.toLowerCase().endsWith('.pdf');
+        var iconName = isPdf ? 'picture_as_pdf' : 'image';
+
+        var card = document.createElement('div');
+        card.className = 'flex items-center justify-between bg-surface rounded-lg p-3.5 border border-border gap-3';
+        card.innerHTML =
+          '<div class="flex items-center gap-3 min-w-0">' +
+            '<div class="w-10 h-10 rounded-lg bg-accent text-text-primary flex items-center justify-center shrink-0">' +
+              '<span class="material-symbols-outlined text-title-lg">' + iconName + '</span>' +
+            '</div>' +
+            '<div class="min-w-0">' +
+              '<p class="font-body text-body-sm font-semibold text-text-primary truncate"></p>' +
+              '<p class="font-body text-label-sm text-text-secondary"></p>' +
+            '</div>' +
+          '</div>' +
+          '<span class="inline-flex items-center gap-1 font-body text-label-sm font-semibold text-text-primary shrink-0"><span class="material-symbols-outlined text-body-sm">check_circle</span>Terlampir</span>';
+        card.querySelector('p:first-child').textContent = fileName;
+        card.querySelector('p:last-child').textContent = fileSize;
+        attListEl.appendChild(card);
+      });
+
+      var statusPill = document.getElementById('detail-status-pill');
+      var detailRedirectBtn = document.getElementById('detail-btn-redirect');
+      var st = row.dataset.status;
+      if (st === 'wrong') {
+        statusPill.textContent = 'Status: Salah Tujuan';
+        statusPill.className = 'px-3 py-1 rounded-full bg-error/15 text-text-primary border border-error/30 font-body text-label-sm font-semibold';
+        detailRedirectBtn.hidden = false;
+      } else if (st === 'redirected') {
+        statusPill.textContent = 'Status: Dialihkan ke ' + row.dataset.current;
+        statusPill.className = 'px-3 py-1 rounded-full bg-success/15 text-text-primary border border-success/30 font-body text-label-sm font-semibold';
+        detailRedirectBtn.hidden = true;
+      } else if (st === 'done') {
+        statusPill.textContent = 'Status: Selesai';
+        statusPill.className = 'px-3 py-1 rounded-full bg-success/15 text-text-primary border border-success/30 font-body text-label-sm font-semibold';
+        detailRedirectBtn.hidden = true;
+      } else {
+        statusPill.textContent = 'Status: Diproses';
+        statusPill.className = 'px-3 py-1 rounded-full bg-accent text-text-primary font-body text-label-sm font-semibold';
+        detailRedirectBtn.hidden = true;
+      }
+
+      renderChatThread(document.getElementById('detail-chat-messages'), row.dataset.id);
+      detailModal.hidden = false;
+    }
+
+    var ticketChats = {
+      'ADU-2026-0842': [
+        { sender: 'reporter', label: 'Pelapor (Radif Hidayatullah)', time: '12 Des, 10:15', text: 'Permisi kak, apakah berkas slip UKT lama yang saya lampirkan sudah terbaca dengan jelas?' },
+        { sender: 'admin', label: 'Pengelola (Admin)', time: '12 Des, 11:02', text: 'Sudah kami terima dengan jelas. Karena ini ranah kebijakan UKT tingkat kampus, kami akan alihkan ke BEM Kampus.' }
+      ],
+      'ADU-2026-0839': [
+        { sender: 'reporter', label: 'Pelapor (Anonim)', time: '11 Des, 19:20', text: 'Lampu di dekat gerbang keluar parkiran Gedung Sipil mati total, mohon segera dibantu tindak lanjut ke pihak kampus.' },
+        { sender: 'admin', label: 'Pengelola (Admin)', time: '11 Des, 20:05', text: 'Terima kasih laporannya. Tiket ini sedang kami teruskan ke BEM Kampus untuk koordinasi dengan Bagian Sarpras.' },
+        { sender: 'reporter', label: 'Pelapor (Anonim)', time: '12 Des, 08:10', text: 'Baik kak, terima kasih. Kabari lewat ruang balasan ini ya kalau sudah ada jadwal perbaikan.' }
+      ],
+      'ADU-2026-0835': [
+        { sender: 'reporter', label: 'Pelapor (Bagus Santoso)', time: '10 Des, 14:30', text: 'Meja praktikum 3 dan 4 sangat mendesak diperbaiki sebelum UAS praktik minggu depan.' }
+      ],
+      'ADU-2026-0831': [
+        { sender: 'reporter', label: 'Pelapor (Almira Sawojajar)', time: '09 Des, 16:00', text: 'Dosen pengampu menyarankan jadwal pengganti dipindah ke Jumat pagi pukul 08.00 WIB.' }
+      ],
+      'ADU-2026-0828': [
+        { sender: 'reporter', label: 'Pelapor (Anonim)', time: '08 Des, 13:15', text: 'AC di sisi timur lab sama sekali tidak dingin, hanya keluar angin saja.' },
+        { sender: 'admin', label: 'Pengelola (Admin)', time: '08 Des, 15:40', text: 'Siap, laporan sudah kami teruskan ke teknisi jurusan untuk pengecekan unit AC.' }
+      ],
+      'ADU-2026-0820': [
+        { sender: 'reporter', label: 'Pelapor (Dimas Saputra)', time: '07 Des, 11:20', text: 'Apakah sudah ada informasi terbaru dari pihak Kemahasiswaan terkait pencairan KIP-K?' }
+      ]
+    };
+
+    function renderChatThread(containerEl, ticketId) {
+      if (!containerEl) return;
+      containerEl.innerHTML = '';
+      var msgs = ticketChats[ticketId] || [];
+      if (msgs.length === 0) {
+        var empty = document.createElement('p');
+        empty.className = 'font-body text-body-sm text-text-secondary text-center py-4';
+        empty.textContent = 'Belum ada pesan pada tiket ini. Kirim balasan pertama untuk pelapor.';
+        containerEl.appendChild(empty);
+        return;
+      }
+      msgs.forEach(function (m) {
+        var wrap = document.createElement('div');
+        wrap.className = m.sender === 'admin' ? 'flex flex-col items-end' : 'flex flex-col items-start';
+
+        var meta = document.createElement('span');
+        meta.className = m.sender === 'admin'
+          ? 'font-body text-label-sm font-semibold text-primary mb-1'
+          : 'font-body text-label-sm text-text-secondary mb-1';
+        meta.textContent = m.label + ' • ' + m.time;
+
+        var bubble = document.createElement('div');
+        bubble.className = m.sender === 'admin'
+          ? 'bg-primary text-on-primary rounded-xl rounded-tr-none px-3.5 py-2.5 max-w-[85%] font-body text-body-sm'
+          : 'bg-surface-container text-text-primary border border-border rounded-xl rounded-tl-none px-3.5 py-2.5 max-w-[85%] font-body text-body-sm';
+        bubble.textContent = m.text;
+
+        wrap.appendChild(meta);
+        wrap.appendChild(bubble);
+        containerEl.appendChild(wrap);
+      });
+      containerEl.scrollTop = containerEl.scrollHeight;
+    }
+
+    function appendAdminReply(ticketId, text) {
+      if (!ticketChats[ticketId]) ticketChats[ticketId] = [];
+      var activeUnit = document.getElementById('admin-role-switcher').value || 'Admin';
+      ticketChats[ticketId].push({
+        sender: 'admin',
+        label: 'Pengelola (' + activeUnit + ')',
+        time: 'Baru saja',
+        text: text
+      });
+    }
+
+    var chatModal = document.getElementById('chat-modal');
+    var chatActiveRow = null;
+
+    function openChatModal(row) {
+      chatActiveRow = row;
+      var ticketId = row.dataset.id;
+      document.getElementById('chat-ticket-id').textContent = '#' + ticketId;
+      document.getElementById('chat-ticket-subject').textContent = row.dataset.title;
+      document.getElementById('chat-ticket-subtitle').textContent = row.dataset.anon === 'true'
+        ? 'Pelapor: Anonim · Identitas Terlindungi'
+        : 'Pelapor: ' + row.dataset.reporter + ' (' + row.dataset.nim + ')';
+      renderChatThread(document.getElementById('chat-modal-messages'), ticketId);
+      chatModal.hidden = false;
+      document.getElementById('chat-modal-input').focus();
+    }
+
+    function closeChatModal() {
+      chatModal.hidden = true;
+      chatActiveRow = null;
+    }
+    document.getElementById('chat-modal-close').addEventListener('click', closeChatModal);
+
+    document.getElementById('chat-modal-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!chatActiveRow) return;
+      var input = document.getElementById('chat-modal-input');
+      var text = input.value.trim();
+      if (!text) return;
+      var ticketId = chatActiveRow.dataset.id;
+      appendAdminReply(ticketId, text);
+      renderChatThread(document.getElementById('chat-modal-messages'), ticketId);
+      if (detailActiveRow && detailActiveRow.dataset.id === ticketId) {
+        renderChatThread(document.getElementById('detail-chat-messages'), ticketId);
+      }
+      input.value = '';
+      showToast('Balasan terkirim ke ruang chat pelapor #' + ticketId + '.');
+    });
+
+    document.getElementById('detail-chat-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!detailActiveRow) return;
+      var input = document.getElementById('detail-chat-input');
+      var text = input.value.trim();
+      if (!text) return;
+      var ticketId = detailActiveRow.dataset.id;
+      appendAdminReply(ticketId, text);
+      renderChatThread(document.getElementById('detail-chat-messages'), ticketId);
+      if (chatActiveRow && chatActiveRow.dataset.id === ticketId) {
+        renderChatThread(document.getElementById('chat-modal-messages'), ticketId);
+      }
+      input.value = '';
+      showToast('Balasan terkirim ke ruang chat pelapor #' + ticketId + '.');
+    });
+
+    function bindChatButtons() {
+      document.querySelectorAll('.btn-chat').forEach(function (btn) {
+        btn.onclick = function () {
+          openChatModal(btn.closest('.ticket-row'));
+        };
+      });
+    }
+    bindChatButtons();
+
+    function bindDetailButtons() {
+      document.querySelectorAll('.btn-detail').forEach(function (btn) {
+        btn.onclick = function () {
+          openDetailModal(btn.closest('.ticket-row'));
+        };
+      });
+    }
+    bindDetailButtons();
+
+    function closeDetailModal() {
+      detailModal.hidden = true;
+      detailActiveRow = null;
+    }
+    document.getElementById('detail-modal-close').addEventListener('click', closeDetailModal);
+    document.getElementById('detail-modal-close-btn').addEventListener('click', closeDetailModal);
+    document.getElementById('detail-btn-redirect').addEventListener('click', function () {
+      if (!detailActiveRow) return;
+      var targetRow = detailActiveRow;
+      closeDetailModal();
+      openRedirectModal(targetRow);
+    });
+
+    function openRedirectModal(row) {
+      activeRow = row;
+      document.getElementById('modal-ticket-id').textContent = '#' + activeRow.dataset.id;
+      document.getElementById('modal-ticket-title').textContent = activeRow.dataset.title;
+      document.getElementById('modal-current-dest').textContent = activeRow.dataset.current;
+
+      var suggested = activeRow.dataset.suggested || 'BEM Kampus';
+      var bemRadio = document.querySelector('input[name="target-type"][value="BEM Kampus"]');
+      var hmjRadio = document.querySelector('input[name="target-type"][value="HMJ"]');
+      if (suggested === 'BEM Kampus') {
+        bemRadio.checked = true;
+        hmjWrap.hidden = true;
+      } else {
+        hmjRadio.checked = true;
+        hmjWrap.hidden = false;
+        modalHmjSelect.value = suggested;
+      }
+      modal.hidden = false;
+    }
+
+    // Open redirect modal (only available after Salah Tujuan confirmed)
+    document.querySelectorAll('.btn-redirect').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openRedirectModal(btn.closest('.ticket-row'));
+      });
+    });
+
+    document.querySelectorAll('input[name="target-type"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        hmjWrap.hidden = radio.value !== 'HMJ';
+      });
+    });
+
+    document.querySelectorAll('.preset-reason').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        reasonInput.value = chip.textContent + ': Aduan diteruskan ke unit organisasi yang berwenang menangani laporan ini.';
+      });
+    });
+
+    function closeModal() {
+      modal.hidden = true;
+      activeRow = null;
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-cancel').addEventListener('click', closeModal);
+
+    document.getElementById('redirect-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!activeRow) return;
+      var selectedType = document.querySelector('input[name="target-type"]:checked').value;
+      var newDest = selectedType === 'BEM Kampus' ? 'BEM Kampus' : modalHmjSelect.value;
+
+      activeRow.dataset.status = 'redirected';
+      activeRow.dataset.current = newDest;
+
+      var destBadge = activeRow.querySelector('.dest-badge');
+      destBadge.textContent = newDest;
+      destBadge.className = 'dest-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success/15 text-text-primary border border-success/30 font-body text-label-sm font-semibold';
+
+      var statusCell = activeRow.querySelector('.status-select').parentElement;
+      statusCell.innerHTML = '<span class="status-badge inline-flex items-center px-2.5 py-1 rounded-full bg-success/15 text-text-primary border border-success/30 font-body text-label-sm font-medium">Dialihkan ke ' + (newDest === 'BEM Kampus' ? 'BEM' : newDest) + '</span>';
+
+      var actionCell = activeRow.querySelector('.action-cell');
+      if (actionCell) {
+        actionCell.innerHTML = '<button type="button" class="btn-chat px-2.5 py-1.5 rounded-lg bg-accent hover:bg-primary/20 text-text-primary font-body text-label-sm font-semibold transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">forum</span><span>Chat</span></button><button type="button" class="btn-detail px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-dim text-text-primary border border-border font-body text-label-sm font-medium transition-colors inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm">visibility</span><span>Lihat Detail</span></button>';
+        bindChatButtons();
+        bindDetailButtons();
+      }
+
+      syncCounts();
+
+      var ticketId = activeRow.dataset.id;
+      closeModal();
+      applyFilters();
+      showToast('Tiket #' + ticketId + ' berhasil dialihkan ke ' + newDest + '.');
+    });
+
+    // Filtering
+    var currentFilter = 'all';
+    function applyFilters() {
+      var cat = document.getElementById('category-filter').value;
+      var q = document.getElementById('search-ticket').value.toLowerCase().trim();
+      document.querySelectorAll('.ticket-row').forEach(function (row) {
+        var matchStatus = currentFilter === 'all' || row.dataset.status === currentFilter;
+        var matchCat = cat === 'all' || row.dataset.category === cat;
+        var matchSearch = !q || row.dataset.id.toLowerCase().includes(q) || row.dataset.title.toLowerCase().includes(q);
+        row.hidden = !(matchStatus && matchCat && matchSearch);
+      });
+    }
+
+    document.querySelectorAll('.filter-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        currentFilter = tab.dataset.filter;
+        document.querySelectorAll('.filter-tab').forEach(function (t) {
+          t.className = 'filter-tab px-3.5 py-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary font-body text-body-sm font-medium transition-colors';
+        });
+        tab.className = 'filter-tab px-3.5 py-1.5 rounded-lg bg-primary text-on-primary font-body text-body-sm font-semibold transition-colors';
+        applyFilters();
+      });
+    });
+
+    document.getElementById('btn-filter-wrong').addEventListener('click', function () {
+      var wrongTab = document.querySelector('.filter-tab[data-filter="wrong"]');
+      if (wrongTab) wrongTab.click();
+    });
+
+    document.getElementById('category-filter').addEventListener('change', applyFilters);
+    document.getElementById('search-ticket').addEventListener('input', applyFilters);
+  </script>
+</body></html>

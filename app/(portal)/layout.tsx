@@ -10,12 +10,18 @@ import "@fontsource/plus-jakarta-sans/700.css";
 import "@fontsource/plus-jakarta-sans/800.css";
 import "material-symbols/outlined.css";
 import "@/styles/portal.css";
+import MotionEffects from "@/components/motion/MotionEffects";
+import SmoothScroll from "@/components/motion/SmoothScroll";
 import type { ReactNode } from "react";
 
 export default function PortalLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="id" className="light scroll-smooth">
-      <body className="antialiased">{children}</body>
+    <html lang="id" className="light">
+      <body className="antialiased">
+        <SmoothScroll />
+        <MotionEffects />
+        {children}
+      </body>
     </html>
   );
 }

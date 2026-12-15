@@ -3,49 +3,62 @@
 import { useRef, useState } from "react";
 import { GoButton, GoLink } from "@/components/nav";
 import PortalHeader from "@/components/portal/Header";
-import PortalFooter from "@/components/portal/Footer";
 import { cx } from "@/lib/cx";
+import {
+  formatFileSize,
+  useComplaintDraft,
+  type ComplaintFile,
+} from "@/lib/complaint-draft";
 
 const MAX_SIZE = 5 * 1024 * 1024; // 5 MB
 const ALLOWED_TYPES = ["image/jpeg", "image/jpg", "image/png", "application/pdf"];
 
-type Upload = { file: File; previewUrl: string | null };
-
-function formatSize(bytes: number) {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+function createFileId() {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+    return crypto.randomUUID();
+  }
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
 export default function UraianLampiranPage() {
-  const [files, setFiles] = useState<Upload[]>([]);
+  const { draft, update } = useComplaintDraft();
+  const [previews, setPreviews] = useState<Record<string, string>>({});
   const [error, setError] = useState("");
   const [dragging, setDragging] = useState(false);
-  const [description, setDescription] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
   const addFiles = (list: FileList) => {
     setError("");
-    const accepted: Upload[] = [];
+    const accepted: ComplaintFile[] = [];
+    const nextPreviews: Record<string, string> = {};
     for (const file of Array.from(list)) {
       if (!ALLOWED_TYPES.includes(file.type)) {
         setError(`Format file "${file.name}" tidak didukung. Gunakan JPG, JPEG, PNG, atau PDF.`);
       } else if (file.size > MAX_SIZE) {
         setError(`Ukuran file "${file.name}" melebihi batas maksimal 5 MB.`);
       } else {
-        accepted.push({
-          file,
-          previewUrl: file.type.startsWith("image/") ? URL.createObjectURL(file) : null,
-        });
+        const id = createFileId();
+        accepted.push({ id, name: file.name, size: file.size, type: file.type });
+        if (file.type.startsWith("image/")) {
+          nextPreviews[id] = URL.createObjectURL(file);
+        }
       }
     }
-    setFiles((current) => [...current, ...accepted]);
+    if (accepted.length > 0) {
+      update({ files: [...draft.files, ...accepted] });
+      setPreviews((current) => ({ ...current, ...nextPreviews }));
+    }
   };
 
-  const removeFile = (index: number) => {
-    const url = files[index].previewUrl;
+  const removeFile = (id: string) => {
+    const url = previews[id];
     if (url) URL.revokeObjectURL(url);
-    setFiles(files.filter((_, i) => i !== index));
+    setPreviews((current) => {
+      const next = { ...current };
+      delete next[id];
+      return next;
+    });
+    update({ files: draft.files.filter((file) => file.id !== id) });
   };
 
   return (
@@ -132,6 +145,8 @@ export default function UraianLampiranPage() {
                   placeholder="Masukkan judul pengaduan kamu"
                   required
                   type="text"
+                  value={draft.judul}
+                  onChange={(e) => update({ judul: e.target.value })}
                 />
               </div>
               <div>
@@ -148,6 +163,8 @@ export default function UraianLampiranPage() {
                   placeholder="Contoh: Gedung Kuliah Bersama Lt. 3"
                   required
                   type="text"
+                  value={draft.lokasi}
+                  onChange={(e) => update({ lokasi: e.target.value })}
                 />
               </div>
               <div>
@@ -165,8 +182,8 @@ export default function UraianLampiranPage() {
                   placeholder="Ceritakan permasalahan yang kamu alami secara detail..."
                   required
                   rows={5}
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
+                  value={draft.uraian}
+                  onChange={(e) => update({ uraian: e.target.value })}
                 />
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-2">
                   <p className="font-body-sm text-body-sm text-on-surface-variant">
@@ -177,7 +194,7 @@ export default function UraianLampiranPage() {
                     id="char-counter"
                     className="font-label-sm text-label-sm text-on-surface-variant shrink-0"
                   >
-                    {`${description.length} / 2000 karakter`}
+                    {`${draft.uraian.length} / 2000 karakter`}
                   </span>
                 </div>
               </div>
@@ -219,7 +236,14 @@ export default function UraianLampiranPage() {
                     </div>
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer shrink-0">
-                    <input className="sr-only peer" id="toggle-anonim" name="anonim" type="checkbox" />
+                    <input
+                      className="sr-only peer"
+                      id="toggle-anonim"
+                      name="anonim"
+                      type="checkbox"
+                      checked={draft.anonim}
+                      onChange={(e) => update({ anonim: e.target.checked })}
+                    />
                     <div className="w-12 h-6 bg-surface-container-highest peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-6 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary" />
                   </label>
                 </div>
@@ -299,40 +323,45 @@ export default function UraianLampiranPage() {
                   <span id="upload-error-text">{error}</span>
                 </div>
                 <div className="mt-4 space-y-3" id="file-preview-list">
-                  {files.map(({ file, previewUrl }, index) => (
-                    <div
-                      key={`${file.name}-${index}`}
-                      className="flex items-center justify-between gap-4 bg-surface-container-low border border-outline-variant/60 rounded-xl p-3.5 transition-all"
-                    >
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        {previewUrl ? (
-                          <img
-                            src={previewUrl}
-                            alt={file.name}
-                            className="w-12 h-12 rounded-lg object-cover border border-outline-variant/50 shrink-0"
-                          />
-                        ) : (
-                          <div className="w-12 h-12 rounded-lg bg-primary-fixed text-primary flex items-center justify-center shrink-0">
-                            <span className="material-symbols-outlined text-[24px]">picture_as_pdf</span>
-                          </div>
-                        )}
-                        <div className="min-w-0">
-                          <p className="font-title-md text-title-md text-on-surface truncate">{file.name}</p>
-                          <p className="font-body-sm text-body-sm text-on-surface-variant">
-                            {formatSize(file.size)}
-                          </p>
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        aria-label={`Hapus file ${file.name}`}
-                        onClick={() => removeFile(index)}
-                        className="p-2 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/50 transition-colors shrink-0"
+                  {draft.files.map(({ id, name, size, type }) => {
+                    const previewUrl = previews[id];
+                    return (
+                      <div
+                        key={id}
+                        className="flex items-center justify-between gap-4 bg-surface-container-low border border-outline-variant/60 rounded-xl p-3.5 transition-all"
                       >
-                        <span className="material-symbols-outlined text-[20px]">delete</span>
-                      </button>
-                    </div>
-                  ))}
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          {previewUrl ? (
+                            <img
+                              src={previewUrl}
+                              alt={name}
+                              className="w-12 h-12 rounded-lg object-cover border border-outline-variant/50 shrink-0"
+                            />
+                          ) : (
+                            <div className="w-12 h-12 rounded-lg bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+                              <span className="material-symbols-outlined text-[24px]">
+                                {type.startsWith("image/") ? "image" : "picture_as_pdf"}
+                              </span>
+                            </div>
+                          )}
+                          <div className="min-w-0">
+                            <p className="font-title-md text-title-md text-on-surface truncate">{name}</p>
+                            <p className="font-body-sm text-body-sm text-on-surface-variant">
+                              {formatFileSize(size)}
+                            </p>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          aria-label={`Hapus file ${name}`}
+                          onClick={() => removeFile(id)}
+                          className="p-2 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/50 transition-colors shrink-0"
+                        >
+                          <span className="material-symbols-outlined text-[20px]">delete</span>
+                        </button>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
               <div className="pt-6 border-t border-outline-variant/40 flex flex-col-reverse sm:flex-row justify-between items-center gap-4">
@@ -355,7 +384,6 @@ export default function UraianLampiranPage() {
           </section>
         </div>
       </main>
-      <PortalFooter active="Buat Pengaduan" className="mt-12" />
     </div>
   );
 }

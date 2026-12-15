@@ -1,14 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import { GoButton } from "@/components/nav";
 import PortalHeader from "@/components/portal/Header";
-import PortalFooter from "@/components/portal/Footer";
 import StepIndicator from "@/components/portal/tepIndicator";
-import { cx } from "@/lib/cx";
+import { useComplaintDraft } from "@/lib/complaint-draft";
 
 export default function PilihTujuanPage() {
-  const [tujuan, setTujuan] = useState("BEM");
+  const { draft, update } = useComplaintDraft();
+  const tujuan = draft.tujuan;
 
   return (
     <div className="bg-background text-on-background font-body-md text-body-md min-h-screen flex flex-col isolate">
@@ -34,6 +33,8 @@ export default function PilihTujuanPage() {
           </div>
           <StepIndicator current={1} />
           <form
+            data-motion-card
+            data-motion-no-hover
             className="bg-surface-container-lowest rounded-xl p-6 sm:p-8 shadow-[0_20px_40px_-12px_rgba(0,87,194,0.16)] border border-outline-variant/40"
             id="complaint-wizard-form"
             onSubmit={(e) => e.preventDefault()}
@@ -55,7 +56,7 @@ export default function PilihTujuanPage() {
                     type="radio"
                     value="BEM"
                     checked={tujuan === "BEM"}
-                    onChange={() => setTujuan("BEM")}
+                    onChange={() => update({ tujuan: "BEM" })}
                   />
                   <div className="p-5 rounded-xl border-2 border-outline-variant/60 bg-surface-container-low/50 peer-checked:border-primary peer-checked:bg-primary-fixed/25 transition-all duration-200 h-full flex flex-col justify-between">
                     <div>
@@ -88,7 +89,7 @@ export default function PilihTujuanPage() {
                     type="radio"
                     value="HMJ"
                     checked={tujuan === "HMJ"}
-                    onChange={() => setTujuan("HMJ")}
+                    onChange={() => update({ tujuan: "HMJ" })}
                   />
                   <div className="p-5 rounded-xl border-2 border-outline-variant/60 bg-surface-container-low/50 peer-checked:border-primary peer-checked:bg-primary-fixed/25 transition-all duration-200 h-full flex flex-col justify-between">
                     <div>
@@ -115,37 +116,6 @@ export default function PilihTujuanPage() {
                   </div>
                 </label>
               </div>
-              <div
-                id="hmj-prodi-container"
-                className={cx(
-                  "p-5 rounded-xl bg-surface-container-low border border-outline-variant/60 space-y-2 transition-all duration-200",
-                  tujuan !== "HMJ" && "hidden",
-                )}
-              >
-                <label
-                  className="block font-label-lg text-label-lg text-on-background"
-                  htmlFor="prodi-select"
-                >
-                  Pilih Jurusan / Program Studi <span className="text-error">*</span>
-                </label>
-                <select
-                  className="w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-background font-body-md text-body-md focus:border-primary focus:ring-primary"
-                  id="prodi-select"
-                  name="prodi"
-                >
-                  <option value="">-- Pilih Jurusan / Program Studi --</option>
-                  <option value="Teknik Informatika">HMJ Teknik Informatika</option>
-                  <option value="Teknik Elektro">HMJ Teknik Elektro</option>
-                  <option value="Teknik Mesin">HMJ Teknik Mesin</option>
-                  <option value="Akuntansi">HMJ Akuntansi</option>
-                  <option value="Administrasi Niaga">HMJ Administrasi Niaga</option>
-                  <option value="Teknik Sipil">HMJ Teknik Sipil</option>
-                  <option value="Teknik Kimia">HMJ Teknik Kimia</option>
-                </select>
-                <p className="font-body-sm text-body-sm text-on-surface-variant">
-                  Laporan akan langsung diteruskan ke advokasi himpunan jurusan terkait.
-                </p>
-              </div>
             </div>
             <div
               className="mt-8 pt-6 border-t border-outline-variant/40 flex items-center justify-between gap-4"
@@ -165,7 +135,6 @@ export default function PilihTujuanPage() {
           </form>
         </div>
       </main>
-      <PortalFooter active="Buat Pengaduan" className="" />
     </div>
   );
 }

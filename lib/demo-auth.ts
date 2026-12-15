@@ -7,12 +7,14 @@ import { useSyncExternalStore } from "react";
  * Ganti dengan autentikasi asli kalau sudah ada API.
  */
 const KEY = "demoUser";
+const UNIT_KEY = "demoAdminUnit";
 const EVENT = "demo-user-change";
 
 /** Halaman yang boleh dibuka tanpa login. */
 const GUEST_ROUTES = [
   "/",
   "/login",
+  "/pilih-peran",
   "/verifikasi-otp",
   "/reset-password",
   "/tentang-kami",
@@ -28,10 +30,21 @@ export function getDemoUser() {
   }
 }
 
-export function setDemoUser(value: string | null) {
+export function getDemoAdminUnit() {
+  try {
+    return localStorage.getItem(UNIT_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setDemoUser(value: string | null, unit?: string | null) {
   try {
     if (value) localStorage.setItem(KEY, value);
     else localStorage.removeItem(KEY);
+
+    if (value && unit) localStorage.setItem(UNIT_KEY, unit);
+    else localStorage.removeItem(UNIT_KEY);
   } catch {
     // localStorage bisa diblokir browser; abaikan.
   }
@@ -53,4 +66,8 @@ function subscribe(onChange: () => void) {
 
 export function useDemoUser() {
   return useSyncExternalStore(subscribe, getDemoUser, () => null);
+}
+
+export function useDemoAdminUnit() {
+  return useSyncExternalStore(subscribe, getDemoAdminUnit, () => null);
 }

@@ -8,12 +8,18 @@ import "@fontsource/plus-jakarta-sans/800.css";
 import "@fontsource/red-hat-mono/500.css";
 import "material-symbols/outlined.css";
 import "@/styles/beranda.css";
+import MotionEffects from "@/components/motion/MotionEffects";
+import SmoothScroll from "@/components/motion/SmoothScroll";
 import type { ReactNode } from "react";
 
 export default function BerandaLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="id" className="scroll-smooth">
-      <body className="bg-light-surface text-light-on-surface font-body antialiased">{children}</body>
+    <html lang="id">
+      <body className="bg-light-surface text-light-on-surface font-body antialiased">
+        <SmoothScroll />
+        <MotionEffects />
+        {children}
+      </body>
     </html>
   );
 }

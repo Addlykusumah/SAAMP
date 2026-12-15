@@ -3,19 +3,27 @@
 import { useRef, useState } from "react";
 import { GoLink } from "@/components/nav";
 import PortalHeader from "@/components/portal/Header";
-import PortalFooter from "@/components/portal/Footer";
 import { cx } from "@/lib/cx";
 import { useRouter } from "next/navigation";
 import { resolveRoute } from "@/lib/demo-auth";
+import {
+  clearComplaintDraft,
+  formatFileSize,
+  useComplaintDraft,
+} from "@/lib/complaint-draft";
 
 export default function TinjauKirimPage() {
   const router = useRouter();
+  const { draft } = useComplaintDraft();
   const [agreed, setAgreed] = useState(false);
   const [warn, setWarn] = useState(false);
   const checkboxRef = useRef<HTMLInputElement>(null);
 
   const submit = () => {
-    if (agreed) return router.push(resolveRoute("/pengaduan/sukses"));
+    if (agreed) {
+      clearComplaintDraft();
+      return router.push(resolveRoute("/pengaduan/sukses"));
+    }
     checkboxRef.current?.focus();
     setWarn(true);
     setTimeout(() => setWarn(false), 1200);
@@ -111,31 +119,23 @@ export default function TinjauKirimPage() {
                       <h3 className="font-title-md text-title-md text-on-surface">Tujuan Pengaduan</h3>
                     </div>
                   </div>
-                  <a
+                  <GoLink
                     className="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:underline"
-                    href="#"
+                    href="/pengaduan/langkah-1"
                   >
                     <span className="material-symbols-outlined text-[15px]">edit</span>
                     Ubah
-                  </a>
+                  </GoLink>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="bg-surface-container-lowest rounded-lg p-3.5 border border-outline-variant/30">
-                    <span className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
-                      Tujuan
-                    </span>
-                    <span className="block font-title-md text-title-md text-on-surface">
-                      HMJ — Himpunan Mahasiswa Jurusan
-                    </span>
-                  </div>
-                  <div className="bg-surface-container-lowest rounded-lg p-3.5 border border-outline-variant/30">
-                    <span className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
-                      Jurusan / Program Studi
-                    </span>
-                    <span className="block font-title-md text-title-md text-on-surface">
-                      Teknologi Informasi / D-IV Teknik Informatika
-                    </span>
-                  </div>
+                <div className="bg-surface-container-lowest rounded-lg p-3.5 border border-outline-variant/30">
+                  <span className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
+                    Tujuan
+                  </span>
+                  <span className="block font-title-md text-title-md text-on-surface">
+                    {draft.tujuan === "HMJ"
+                      ? "HMJ — Himpunan Mahasiswa Jurusan"
+                      : "BEM — Badan Eksekutif Mahasiswa"}
+                  </span>
                 </div>
               </div>
               <div className="bg-surface-container-low rounded-xl p-5 border border-outline-variant/30">
@@ -149,13 +149,13 @@ export default function TinjauKirimPage() {
                       <h3 className="font-title-md text-title-md text-on-surface">Kategori Pengaduan</h3>
                     </div>
                   </div>
-                  <a
+                  <GoLink
                     className="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:underline"
-                    href="#"
+                    href="/pengaduan/langkah-2"
                   >
                     <span className="material-symbols-outlined text-[15px]">edit</span>
                     Ubah
-                  </a>
+                  </GoLink>
                 </div>
                 <div className="bg-surface-container-lowest rounded-lg p-3.5 border border-outline-variant/30">
                   <span className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
@@ -163,7 +163,7 @@ export default function TinjauKirimPage() {
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-title-md text-title-md text-on-surface">
                     <span className="w-2 h-2 rounded-full bg-primary" />
-                    Fasilitas Kampus
+                    {draft.kategori}
                   </span>
                 </div>
               </div>
@@ -178,13 +178,13 @@ export default function TinjauKirimPage() {
                       <h3 className="font-title-md text-title-md text-on-surface">Detail Pengaduan</h3>
                     </div>
                   </div>
-                  <a
+                  <GoLink
                     className="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:underline"
-                    href="#"
+                    href="/pengaduan/langkah-3"
                   >
                     <span className="material-symbols-outlined text-[15px]">edit</span>
                     Ubah
-                  </a>
+                  </GoLink>
                 </div>
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -192,30 +192,53 @@ export default function TinjauKirimPage() {
                       <span className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
                         Judul Pengaduan
                       </span>
-                      <span className="block font-title-md text-title-md text-on-surface">
-                        AC &amp; Proyektor Ruang GKB 302 Bermasalah
+                      <span
+                        className={cx(
+                          "block font-title-md text-title-md",
+                          draft.judul ? "text-on-surface" : "italic text-on-surface-variant",
+                        )}
+                      >
+                        {draft.judul || "Belum diisi"}
                       </span>
                     </div>
                     <div className="bg-surface-container-lowest rounded-lg p-3.5 border border-outline-variant/30">
                       <span className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
-                        Identitas Pelapor
+                        Lokasi / Unit Terkait
                       </span>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">
-                        <span className="material-symbols-outlined text-[14px]">visibility_off</span>
-                        Anonim — Identitas Terlindungi
+                      <span
+                        className={cx(
+                          "block font-title-md text-title-md",
+                          draft.lokasi ? "text-on-surface" : "italic text-on-surface-variant",
+                        )}
+                      >
+                        {draft.lokasi || "Belum diisi"}
                       </span>
                     </div>
+                  </div>
+                  <div className="bg-surface-container-lowest rounded-lg p-3.5 border border-outline-variant/30">
+                    <span className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
+                      Identitas Pelapor
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">
+                      <span className="material-symbols-outlined text-[14px]">
+                        {draft.anonim ? "visibility_off" : "verified_user"}
+                      </span>
+                      {draft.anonim
+                        ? "Anonim — Identitas Terlindungi"
+                        : "Terverifikasi — mahasiswa@polinema.ac.id"}
+                    </span>
                   </div>
                   <div className="bg-surface-container-lowest rounded-lg p-4 border border-outline-variant/30">
                     <span className="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">
                       Uraian Permasalahan
                     </span>
-                    <p className="font-body-md text-body-md text-on-surface leading-relaxed">
-                      Sejak minggu lalu, dua unit AC di ruang kuliah GKB 302 tidak mengeluarkan udara dingin
-                      sehingga suhu ruangan menjadi sangat panas dan mengganggu konsentrasi perkuliahan.
-                      Selain itu, proyektor utama sering mengalami mati mendadak dan menampilkan warna buram
-                      setelah 15 menit digunakan. Mohon segera dilakukan pengecekan dan perbaikan oleh pihak
-                      terkait agar kegiatan belajar mengajar dapat berjalan kondusif kembali.
+                    <p
+                      className={cx(
+                        "font-body-md text-body-md leading-relaxed whitespace-pre-line",
+                        draft.uraian ? "text-on-surface" : "italic text-on-surface-variant",
+                      )}
+                    >
+                      {draft.uraian || "Belum diisi"}
                     </p>
                   </div>
                 </div>
@@ -231,52 +254,52 @@ export default function TinjauKirimPage() {
                       <h3 className="font-title-md text-title-md text-on-surface">Lampiran Bukti</h3>
                     </div>
                   </div>
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">
-                    Total: 2 Lampiran
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="flex items-center justify-between bg-surface-container-lowest rounded-lg p-3.5 border border-outline-variant/30">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0">
-                        <span className="material-symbols-outlined text-[20px]">image</span>
-                      </div>
-                      <div className="min-w-0">
-                        <p className="font-label-lg text-label-lg text-on-surface truncate">
-                          foto-ac-gkb302.jpg
-                        </p>
-                        <p className="font-body-sm text-body-sm text-on-surface-variant">1.8 MB</p>
-                      </div>
-                    </div>
-                    <a
-                      className="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:underline shrink-0"
-                      href="#"
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">
+                      Total: {draft.files.length} Lampiran
+                    </span>
+                    <GoLink
+                      className="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:underline"
+                      href="/pengaduan/langkah-3"
                     >
-                      <span className="material-symbols-outlined text-[16px]">visibility</span>
-                      Lihat
-                    </a>
-                  </div>
-                  <div className="flex items-center justify-between bg-surface-container-lowest rounded-lg p-3.5 border border-outline-variant/30">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0">
-                        <span className="material-symbols-outlined text-[20px]">picture_as_pdf</span>
-                      </div>
-                      <div className="min-w-0">
-                        <p className="font-label-lg text-label-lg text-on-surface truncate">
-                          surat-keterangan.pdf
-                        </p>
-                        <p className="font-body-sm text-body-sm text-on-surface-variant">420 KB</p>
-                      </div>
-                    </div>
-                    <a
-                      className="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:underline shrink-0"
-                      href="#"
-                    >
-                      <span className="material-symbols-outlined text-[16px]">visibility</span>
-                      Lihat
-                    </a>
+                      <span className="material-symbols-outlined text-[15px]">edit</span>
+                      Ubah
+                    </GoLink>
                   </div>
                 </div>
+                {draft.files.length > 0 ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {draft.files.map((file) => (
+                      <div
+                        key={file.id}
+                        className="flex items-center bg-surface-container-lowest rounded-lg p-3.5 border border-outline-variant/30"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-10 h-10 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0">
+                            <span className="material-symbols-outlined text-[20px]">
+                              {file.type.startsWith("image/") ? "image" : "picture_as_pdf"}
+                            </span>
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-label-lg text-label-lg text-on-surface truncate">
+                              {file.name}
+                            </p>
+                            <p className="font-body-sm text-body-sm text-on-surface-variant">
+                              {formatFileSize(file.size)}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-3 bg-surface-container-lowest rounded-lg p-3.5 border border-dashed border-outline-variant/50 text-on-surface-variant">
+                    <span className="material-symbols-outlined text-[20px]">upload_file</span>
+                    <span className="font-body-sm text-body-sm">
+                      Belum ada lampiran bukti. Klik Ubah untuk menambahkan.
+                    </span>
+                  </div>
+                )}
               </div>
               <div className="pt-2 space-y-3">
                 <span className="block font-label-sm text-label-sm text-primary">BAGIAN 5 — PERSETUJUAN</span>
@@ -333,7 +356,6 @@ export default function TinjauKirimPage() {
           </section>
         </div>
       </main>
-      <PortalFooter active="Buat Pengaduan" className="" />
     </div>
   );
 }

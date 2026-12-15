@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { cx } from "@/lib/cx";
 
@@ -70,6 +70,13 @@ export default function BuatPasswordPage() {
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    if (!saved) return;
+    const timer = setTimeout(() => router.replace("/login"), 1800);
+    return () => clearTimeout(timer);
+  }, [saved, router]);
 
   const score = RULES.filter((rule) => rule.pattern.test(password)).length;
   const match = password === confirm;
@@ -83,7 +90,7 @@ export default function BuatPasswordPage() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (password.length >= 8 && match) router.replace("/login");
+    if (password.length >= 8 && match) setSaved(true);
   };
 
   return (
@@ -193,7 +200,8 @@ export default function BuatPasswordPage() {
 
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#1677ff] px-4 py-3 text-sm font-semibold text-black shadow-sm hover:bg-[#1989ff]"
+            disabled={saved}
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#1677ff] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1989ff] disabled:cursor-not-allowed disabled:opacity-70"
           >
             Simpan Password Baru
             <span className="material-symbols-outlined text-[16px]">
@@ -202,6 +210,18 @@ export default function BuatPasswordPage() {
           </button>
         </form>
       </div>
+      {saved && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg"
+        >
+          <span className="material-symbols-outlined text-xl text-emerald-400">
+            check_circle
+          </span>
+          Password berhasil diperbarui.
+        </div>
+      )}
     </main>
   );
 }

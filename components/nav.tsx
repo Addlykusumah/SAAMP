@@ -41,7 +41,7 @@ export function AuthButton({
       {...props}
       onClick={() => {
         if (user) setDemoUser(null);
-        router.push("/login");
+        router.push(user ? "/pilih-peran" : "/login");
       }}
     >
       {user ? "Logout" : children}

@@ -7,11 +7,13 @@ export default function BerandaFooter() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
           <div className="md:col-span-5 flex flex-col gap-gutter-sm">
             <div className="flex items-center gap-gutter-sm">
-              <div className="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[18px]">campaign</span>
-              </div>
+              <img
+                src="/images/logo.png"
+                alt="Logo Sistem Informasi Aspirasi & Respon"
+                className="w-8 h-8 rounded-full object-cover shrink-0"
+              />
               <span className="font-title text-title-md text-light-primary">
-                Portal Pengaduan BEM &amp; HMJ
+                Sistem Informasi Aspirasi &amp; Respon
               </span>
             </div>
             <p className="font-body text-body-sm text-light-on-surface-variant text-pretty max-w-sm">
@@ -29,7 +31,7 @@ export default function BerandaFooter() {
                 >
                   mail
                 </span>
-                <span className="font-body text-body-sm">aspirasi@bem-hmj.ac.id</span>
+                <span className="font-body text-body-sm">advokasi@siar.polinema.ac.id</span>
               </li>
               <li className="flex items-center gap-gutter-sm text-light-on-surface-variant">
                 <span
@@ -38,7 +40,7 @@ export default function BerandaFooter() {
                 >
                   location_on
                 </span>
-                <span className="font-body text-body-sm">Gedung Student Center Lt. 2, Kampus Terpadu</span>
+                <span className="font-body text-body-sm">Gedung Sipil lt6, Kampus Pusat</span>
               </li>
               <li className="flex items-center gap-gutter-sm text-light-on-surface-variant">
                 <span
@@ -80,7 +82,7 @@ export default function BerandaFooter() {
         </div>
         <div className="pt-gutter-md border-t border-light-outline-variant/50">
           <p className="font-body text-body-sm text-light-on-surface-variant">
-            © 2025 Portal Pengaduan Mahasiswa BEM &amp; HMJ. Hak Cipta Dilindungi.
+            © 2026 Sistem Informasi Aspirasi &amp; Respon. Hak Cipta Dilindungi.
           </p>
         </div>
       </div>

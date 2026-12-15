@@ -1,35 +1,56 @@
 import { ClearDemoUser, GoButton, GoLink } from "@/components/nav";
 import BerandaHeader from "@/components/beranda/Header";
 import BerandaFooter from "@/components/beranda/Footer";
+import BerandaGsap from "@/components/beranda/BerandaGsap";
 
 export default function BerandaTamuPage() {
   return (
-    <div className="min-h-[1024px] flex flex-col">
+    <div className="min-h-[1024px] flex flex-col overflow-x-clip">
       <title>{"Beranda (Sebelum Login) — Portal Pengaduan BEM & HMJ"}</title>
       <ClearDemoUser />
+      <BerandaGsap />
       <BerandaHeader active="Beranda" auth="guest" />
       <main id="top" className="flex-1">
-        <section className="bg-gradient-to-br from-light-surface via-light-surface-container-low to-light-primary-tint/50 border-b border-light-outline-variant/40 py-14 lg:py-20">
+        <section
+          data-gsap-hero
+          data-motion-skip
+          className="relative isolate overflow-hidden border-b border-light-outline-variant/40 py-16 lg:py-24"
+        >
+          <img
+            data-hero-image
+            src="/images/header.jpeg"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-[35%_50%]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(280deg,rgba(0,22,66,0.72)_0%,rgba(0,60,159,0.5)_45%,rgba(15,82,204,0.25)_75%,rgba(15,82,204,0.08)_100%)]"
+          />
           <div className="max-w-[1200px] mx-auto px-page-margin">
             <div className="max-w-xl flex flex-col items-start gap-gutter-lg">
               <span
+                data-hero-badge
                 role="status"
-                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/50 text-light-primary shadow-sm"
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/30 text-white backdrop-blur-sm"
               >
-                <span className="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true" />
+                <span className="w-2 h-2 rounded-full bg-white/80" aria-hidden="true" />
                 <span className="font-label text-label-md">Layanan Aspirasi Mahasiswa Terintegrasi</span>
               </span>
-              <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+              <h1
+                data-hero-title
+                className="font-display text-display-lg-mobile lg:text-display-lg text-white text-balance"
+              >
                 Suaramu, Perubahan untuk Kampus.
               </h1>
-              <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              <p data-hero-copy className="font-body text-body-lg text-white/85 text-pretty">
                 Sampaikan aspirasi, keluhan akademik, maupun laporan fasilitas kampus secara mudah, aman, dan
                 transparan langsung kepada BEM dan HMJ. Setiap laporan tercatat dan dapat dipantau secara
                 real-time.
               </p>
-              <div className="flex flex-wrap items-center gap-gutter-md">
+              <div data-hero-actions className="flex flex-wrap items-center gap-gutter-md">
                 <GoLink
-                  href="/login"
+                  href="/pilih-peran"
                   className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
                 >
                   <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
@@ -38,8 +59,8 @@ export default function BerandaTamuPage() {
                   <span className="font-label text-label-lg">Buat Pengaduan</span>
                 </GoLink>
                 <GoLink
-                  href="/login"
-                  className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary-tint text-light-on-primary-tint hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
+                  href="/pilih-peran"
+                  className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-white/10 text-white border border-white/35 backdrop-blur-sm hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-light-primary-container transition-colors duration-state-change ease-state-change"
                 >
                   <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                     track_changes
@@ -47,22 +68,25 @@ export default function BerandaTamuPage() {
                   <span className="font-label text-label-lg">Lacak Pengaduan</span>
                 </GoLink>
               </div>
-              <div className="w-full pt-gutter-lg mt-gutter-xs border-t border-light-outline-variant/60 grid grid-cols-3 gap-gutter-md">
+              <div
+                data-hero-stats
+                className="w-full pt-gutter-lg mt-gutter-xs border-t border-white/25 grid grid-cols-3 gap-gutter-md"
+              >
                 <div>
-                  <p className="font-headline text-headline-md text-light-primary tabular-nums">1.240+</p>
-                  <p className="font-body text-body-sm text-light-on-surface-variant">
+                  <p className="font-headline text-headline-md text-white tabular-nums">1.240+</p>
+                  <p className="font-body text-body-sm text-white/75">
                     Aspirasi Tersampaikan
                   </p>
                 </div>
                 <div>
-                  <p className="font-headline text-headline-md text-light-primary tabular-nums">94%</p>
-                  <p className="font-body text-body-sm text-light-on-surface-variant">Tingkat Penyelesaian</p>
+                  <p className="font-headline text-headline-md text-white tabular-nums">94%</p>
+                  <p className="font-body text-body-sm text-white/75">Tingkat Penyelesaian</p>
                 </div>
                 <div>
-                  <p className="font-headline text-headline-md text-light-primary tabular-nums">
+                  <p className="font-headline text-headline-md text-white tabular-nums">
                     {"< 24 Jam"}
                   </p>
-                  <p className="font-body text-body-sm text-light-on-surface-variant">Respon Awal</p>
+                  <p className="font-body text-body-sm text-white/75">Respon Awal</p>
                 </div>
               </div>
             </div>
@@ -126,7 +150,7 @@ export default function BerandaTamuPage() {
                 <div className="pt-gutter-sm">
                   <GoButton
                     className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-surface-container-lowest text-light-primary hover:bg-light-primary-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary transition-colors duration-state-change"
-                    href="/login"
+                    href="/pilih-peran"
                   >
                     <span className="font-label text-label-lg">Pilih</span>
                     <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
@@ -178,7 +202,7 @@ export default function BerandaTamuPage() {
                 <div className="pt-gutter-sm">
                   <GoButton
                     className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary-tint text-light-on-primary-tint hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change"
-                    href="/login"
+                    href="/pilih-peran"
                   >
                     <span className="font-label text-label-lg">Pilih</span>
                     <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
@@ -300,7 +324,7 @@ export default function BerandaTamuPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
               <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg overflow-hidden shadow-sm flex flex-col">
                 <img
-                  src="https://lh3.googleusercontent.com/aida/ALJJyrAJLTeE3nDCXKw-zKSrqHyUMmNPrghCRgomLMKMfxrpeDsx5cwP2z-oH4cDEtLYxQ9VxlfwNzxjnuJJM2iTPCLuN1zwysG79TtxqN5r_NmHGz-IeGXW24D2qUa1NVg1lbmUBTaS2gpgCpvhdhk5S0aXG9AhzmjEfcPrshvu9l-pJUHCYa_6kcMR-I0gkSk3H1W6UvHbYdiuCVmfSjRaYpsOwxnYGcZhPShNuGQqdp1JwlcJV0FfEL0o8NSl"
+                  src="/images/berita-audiensi.jpg"
                   alt="Audiensi BEM dengan Rektorat terkait fasilitas Wi-Fi"
                   className="w-full h-44 object-cover"
                 />
@@ -319,7 +343,7 @@ export default function BerandaTamuPage() {
                     jaringan internet dan mendapatkan komitmen peningkatan...
                   </p>
                   <GoLink
-                    href="/login"
+                    href="/pilih-peran"
                     className="inline-flex items-center gap-1 text-light-primary hover:underline pt-gutter-xs"
                   >
                     <span className="font-label text-label-lg">Baca Selengkapnya</span>
@@ -331,7 +355,7 @@ export default function BerandaTamuPage() {
               </article>
               <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg overflow-hidden shadow-sm flex flex-col">
                 <img
-                  src="https://lh3.googleusercontent.com/aida/ALJJyrAIuTI5hrm0TtOokmBZP_6KHqqWBmJ2KTyQ1ryPN0ip9RTExFBFH_lo83QAj7DvhvXqa58BOEWSCoAQjnBO4dnJvLOAwr3NMzsE8oXQeOqauKpSvcxRhdhAL_ivFngm1wSIDpBv4KmqEMXHQBO-vkJZhIzHSOoqsTOKHvxkFU2fAguoZvwyiILu9osJ7YTE7U7kWGB-LOAyz3QG-soik9pfbt4yh8atGNH63wmZ2a8oAX2q8-nodDfsXuhmE4vo"
+                  src="/images/berita-praktikum.jpg"
                   alt="Mahasiswa di laboratorium komputer Teknik Informatika"
                   className="w-full h-44 object-cover"
                 />
@@ -350,7 +374,7 @@ export default function BerandaTamuPage() {
                     laboratorium dan kini jadwal baru sudah dapat diakses.
                   </p>
                   <GoLink
-                    href="/login"
+                    href="/pilih-peran"
                     className="inline-flex items-center gap-1 text-light-primary hover:underline pt-gutter-xs"
                   >
                     <span className="font-label text-label-lg">Baca Selengkapnya</span>
@@ -362,7 +386,7 @@ export default function BerandaTamuPage() {
               </article>
               <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg overflow-hidden shadow-sm flex flex-col">
                 <img
-                  src="https://lh3.googleusercontent.com/aida/ALJJyrDOxjjqVwnqkQWXf7VCDlqCNwBLs6ABS9U7caIoC4KlqJ2XJEe2IVdtKN5nA8i36yd_YYLWqUTE9v_pbEl2Wbm-kourZoYkkGVfrGePfFuydyChkjy9KDQwkIWOYBHq0T8cMPC3obGzH6IPWC-XyqHxWgmJ-esl6uVF7laBpAXVqmh0SNYmmTcfkc0H7W5I-fRzfZQNWfFDWHobWgZGvMPZdpmGNR4pWGYbQxAKL0LhiaG275kvPSGJ9qZe_PaqKev2rQ"
+                  src="/images/gedung-kampus.jpeg"
                   alt="Suasana lobi kampus modern untuk laporan transparansi"
                   className="w-full h-44 object-cover"
                 />
@@ -381,7 +405,7 @@ export default function BerandaTamuPage() {
                     ditindaklanjuti dan diselesaikan bersama pihak...
                   </p>
                   <GoLink
-                    href="/login"
+                    href="/pilih-peran"
                     className="inline-flex items-center gap-1 text-light-primary hover:underline pt-gutter-xs"
                   >
                     <span className="font-label text-label-lg">Baca Selengkapnya</span>

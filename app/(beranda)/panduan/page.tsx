@@ -5,7 +5,7 @@ export default function PanduanPage() {
   return (
     <div className="min-h-[1024px] flex flex-col">
       <title>{"Panduan & FAQ — Portal Pengaduan BEM & HMJ"}</title>
-      <BerandaHeader active="Panduan" />
+      <BerandaHeader active="Panduan" layout="portal" />
       <main id="top" className="flex-1">
         <section className="bg-gradient-to-b from-light-primary-tint/35 to-light-surface border-b border-light-outline-variant/40 py-14 lg:py-16">
           <div className="max-w-[1200px] mx-auto px-page-margin">

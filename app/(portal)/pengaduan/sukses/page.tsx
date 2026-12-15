@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import { GoLink } from "@/components/nav";
 import PortalHeader from "@/components/portal/Header";
-import PortalFooter from "@/components/portal/Footer";
 import { cx } from "@/lib/cx";
 
 export default function SuksesPage() {
@@ -131,7 +130,6 @@ export default function SuksesPage() {
           </div>
         </section>
       </main>
-      <PortalFooter active="Buat Pengaduan" className="" />
       <div
         id="toast-notification"
         className={cx(

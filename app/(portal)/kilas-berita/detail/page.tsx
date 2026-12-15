@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { GoLink } from "@/components/nav";
 import PortalHeader from "@/components/portal/Header";
-import PortalFooter from "@/components/portal/Footer";
 
 export default function DetailBeritaPage() {
   const [copied, setCopied] = useState(false);
@@ -75,7 +74,7 @@ export default function DetailBeritaPage() {
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pb-6 mb-6 border-b border-outline-variant/40 text-body-md font-body-md text-on-surface-variant">
                 <div className="flex items-center gap-2">
                   <span className="material-symbols-outlined text-primary text-[20px]">calendar_today</span>
-                  <span>12 Mei 2025</span>
+                  <span>12 November 2026</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="material-symbols-outlined text-primary text-[20px]">edit_note</span>
@@ -313,7 +312,6 @@ export default function DetailBeritaPage() {
           </aside>
         </div>
       </main>
-      <PortalFooter active="Kilas Berita" className="mt-12" />
     </div>
   );
 }

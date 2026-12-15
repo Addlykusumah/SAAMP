@@ -1,0 +1,120 @@
+<!DOCTYPE html><html class="light" lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Statistik &amp; Transparansi Admin - Portal Pengaduan Mahasiswa</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#1677ff',
+        'primary-hover': '#1989ff',
+        'on-primary': '#000000',
+        secondary: '#54606a',
+        neutral: '#f7f9fb',
+        accent: '#d9e2ff',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+        headline: ['"Plus Jakarta Sans"', 'sans-serif'],
+        title: ['"Plus Jakarta Sans"', 'sans-serif'],
+        body: ['"Inter"', 'sans-serif'],
+        label: ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head><body class="bg-neutral text-text-primary font-body text-body-md min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen"><aside class="hidden lg:flex flex-col justify-between w-64 shrink-0 bg-surface border-r border-border min-h-[1024px] p-5" data-stitch-vh="min-h-[1024px]===min-h-screen"><div class="space-y-6"><a href="../dashboard-admin/DashboardAdmin.html" class="flex items-center gap-3 px-1"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-sm shrink-0"><span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">admin_panel_settings</span></div><div class="min-w-0"><span data-design-text-token="body-md" class="block font-headline text-body-md font-bold text-text-primary leading-tight">Portal Pengaduan</span><span data-design-text-token="label-sm" class="block font-body text-label-sm text-text-secondary">Dashboard Admin</span></div></a><div class="p-3 rounded-xl bg-surface-dim border border-border space-y-2"><label for="admin-role-switcher" data-design-text-token="label-sm" class="block font-body text-label-sm font-semibold text-text-secondary">Unit Pengelola Aktif</label><select id="admin-role-switcher" class="w-full px-2.5 py-1.5 bg-surface border border-border rounded-lg font-body text-body-sm font-medium text-text-primary focus:outline-none focus:ring-2 focus:ring-primary"><option value="HMJ Teknologi Informasi">Admin HMJ Tek. Informasi</option><option value="BEM Kampus">Admin BEM Kampus</option><option value="HMJ Teknik Elektro">Admin HMJ Tek. Elektro</option></select></div><nav aria-label="Menu Admin" class="space-y-1"><a href="../dashboard-admin/DashboardAdmin.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-text-primary font-body text-body-sm font-medium transition-colors"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-title-lg">inbox</span><span data-design-text-token="body-sm">Pengaduan Masuk</span></span><span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container text-text-primary font-body text-label-sm font-semibold tabular-nums">6</span></a><a href="../admin-statistik-transparansi/AdminStatistikTransparansi.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-accent text-text-primary font-body text-body-sm font-semibold"><span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">bar_chart</span><span data-design-text-token="body-sm">Statistik &amp; Transparansi</span></a><a href="../admin-kilas-berita/AdminKilasBerita.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-text-primary font-body text-body-sm font-medium transition-colors"><span class="material-symbols-outlined text-title-lg">newspaper</span><span data-design-text-token="body-sm">Kilas Berita</span></a><a href="../admin-kalender-pengingat/AdminKalenderPengingat.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-container hover:text-text-primary font-body text-body-sm font-medium transition-colors"><span class="material-symbols-outlined text-title-lg">calendar_month</span><span data-design-text-token="body-sm">Kalender &amp; Pengingat</span></a></nav></div><div class="pt-4 border-t border-border flex items-center justify-between gap-2"><div class="flex items-center gap-2.5 min-w-0"><div class="w-9 h-9 rounded-full bg-accent text-text-primary flex items-center justify-center font-headline text-body-sm font-bold shrink-0">NM</div><div class="min-w-0"><p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary truncate">Nayla Medan</p><p id="sidebar-role-caption" data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary truncate">Admin HMJ TI</p></div></div><a href="../pilih-login/PilihPeranLogin.html" aria-label="Keluar" class="p-2 rounded-lg text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors"><span class="material-symbols-outlined text-title-lg">logout</span></a></div></aside><div class="flex-1 flex flex-col min-w-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen"><header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-6 lg:px-8 flex items-center justify-between gap-4"><div class="flex items-center gap-3"><h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary">Statistik &amp; Transparansi Publik</h1><span id="header-active-unit" data-design-text-token="label-sm" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent text-text-primary font-body text-label-sm font-semibold"><span class="material-symbols-outlined text-body-sm">verified</span><span>HMJ Teknologi Informasi</span></span></div></header><main class="flex-1 p-6 lg:p-8 pb-24 space-y-6 max-w-7xl w-full mx-auto"><div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-surface rounded-xl border border-border px-6 py-4"><div class="space-y-0.5"><h2 data-design-text-token="body-md" class="font-headline text-body-md font-bold text-text-primary">Periode &amp; Sinkronisasi Transparansi</h2><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary">Pilih rentang waktu laporan dan sinkronkan statistik ke halaman Transparansi portal mahasiswa.</p></div><div class="flex flex-wrap items-center gap-3 shrink-0"><select id="periode-filter" aria-label="Pilih Periode" class="px-3 py-2 bg-surface-container border border-border rounded-lg font-body text-body-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-primary"><option value="Desember 2026">Desember 2026</option><option value="Semester Ganjil 2026">Semester Ganjil 2026</option><option value="Tahun 2026">Tahun 2026</option></select><button id="btn-publish-public" type="button" class="px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-semibold transition-colors inline-flex items-center gap-2"><span class="material-symbols-outlined text-body-md">public</span><span>Sinkronkan ke Portal User</span></button></div></div><section aria-label="Indikator Kinerja Utama" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch"><div class="bg-surface rounded-xl border border-border p-5 flex flex-col justify-between gap-3"><div class="flex items-center justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Total Aduan Masuk</span><span class="w-9 h-9 rounded-lg bg-accent text-text-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg">inbox</span></span></div><div><p data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary tabular-nums">148</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-1">Akumulasi BEM &amp; seluruh HMJ</p></div></div><div class="bg-surface rounded-xl border border-border p-5 flex flex-col justify-between gap-3"><div class="flex items-center justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Tingkat Penyelesaian</span><span class="w-9 h-9 rounded-lg bg-success/15 text-text-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg">task_alt</span></span></div><div><p data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary tabular-nums">94%</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-1">139 aduan tuntas ditindaklanjuti</p></div></div><div class="bg-surface rounded-xl border border-border p-5 flex flex-col justify-between gap-3"><div class="flex items-center justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Rata-Rata Waktu Respon</span><span class="w-9 h-9 rounded-lg bg-surface-container text-text-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg">schedule</span></span></div><div><p data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary tabular-nums">16,4 Jam</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-1">Target SLA maksimal 24 jam</p></div></div><div class="bg-surface rounded-xl border border-border p-5 flex flex-col justify-between gap-3"><div class="flex items-center justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Disposisi Salah Tujuan</span><span class="w-9 h-9 rounded-lg bg-error/15 text-text-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg">swap_horiz</span></span></div><div><p data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary tabular-nums">19</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary mt-1">Dialihkan antar BEM ↔ HMJ</p></div></div></section><section class="bg-surface rounded-xl border border-border p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"><div class="space-y-1"><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-full bg-success/15 text-text-primary border border-success/30 font-body text-label-sm font-semibold">Publikasi Aktif</span><h2 data-design-text-token="body-md" class="font-headline text-body-md font-bold text-text-primary">Integrasi Halaman Transparansi Mahasiswa</h2></div><p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">
+            Data kategori aduan, rasio penyelesaian, dan ringkasan disposisi BEM ↔ HMJ ditampilkan secara anonim pada halaman Transparansi di portal mahasiswa.
+          </p></div><label class="inline-flex items-center gap-3 cursor-pointer shrink-0 px-4 py-2.5 rounded-lg bg-surface-dim border border-border"><input id="toggle-public-transparency" type="checkbox" checked class="rounded text-primary focus:ring-primary"><span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary">Tampilkan di Portal User</span></label></section><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch"><section class="bg-surface rounded-xl border border-border p-6 space-y-5"><div class="flex items-center justify-between"><h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary">Sebaran Aduan per Kategori</h2><span data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary">Total 148 Aduan</span></div><div class="space-y-4"><div class="space-y-1.5"><div class="flex items-center justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm font-medium text-text-primary">Fasilitas &amp; Sarana Kampus</span><span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary tabular-nums">56 (38%)</span></div><div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 38%;"></div></div></div><div class="space-y-1.5"><div class="flex items-center justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm font-medium text-text-primary">Akademik &amp; Praktikum Jurusan</span><span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary tabular-nums">44 (30%)</span></div><div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 30%;"></div></div></div><div class="space-y-1.5"><div class="flex items-center justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm font-medium text-text-primary">Keuangan, UKT &amp; Beasiswa</span><span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary tabular-nums">31 (21%)</span></div><div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 21%;"></div></div></div><div class="space-y-1.5"><div class="flex items-center justify-between"><span data-design-text-token="body-sm" class="font-body text-body-sm font-medium text-text-primary">Kemahasiswaan &amp; Organisasi</span><span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary tabular-nums">17 (11%)</span></div><div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 11%;"></div></div></div></div></section><section class="bg-surface rounded-xl border border-border p-6 space-y-5"><div class="flex items-center justify-between"><h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary">Transparansi Disposisi BEM ↔ HMJ</h2><span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-accent text-text-primary font-body text-label-sm font-semibold">19 Dialihkan</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="p-4 rounded-xl bg-surface-dim border border-border space-y-1"><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary">HMJ → BEM Kampus</p><p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary tabular-nums">12 Tiket</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary">Dominan isu UKT &amp; parkir umum</p></div><div class="p-4 rounded-xl bg-surface-dim border border-border space-y-1"><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary">BEM / HMJ → HMJ Terkait</p><p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary tabular-nums">7 Tiket</p><p data-design-text-token="label-sm" class="font-body text-label-sm text-text-secondary">Dominan fasilitas lab &amp; jadwal prodi</p></div></div><div class="space-y-2.5"><p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-text-primary">Kinerja Unit Pengelola</p><div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="border-b border-border"><th class="py-2 font-body text-label-sm font-semibold text-text-secondary">Unit</th><th class="py-2 font-body text-label-sm font-semibold text-text-secondary">Masuk</th><th class="py-2 font-body text-label-sm font-semibold text-text-secondary">Tuntas</th><th class="py-2 font-body text-label-sm font-semibold text-text-secondary text-right">Rasio</th></tr></thead><tbody class="divide-y divide-border"><tr><td class="py-2.5 font-body text-body-sm font-medium text-text-primary">BEM Kampus</td><td class="py-2.5 font-body text-body-sm text-text-secondary tabular-nums">64</td><td class="py-2.5 font-body text-body-sm text-text-secondary tabular-nums">61</td><td class="py-2.5 font-body text-body-sm font-semibold text-text-primary text-right tabular-nums">95%</td></tr><tr><td class="py-2.5 font-body text-body-sm font-medium text-text-primary">HMJ Tek. Informasi</td><td class="py-2.5 font-body text-body-sm text-text-secondary tabular-nums">48</td><td class="py-2.5 font-body text-body-sm text-text-secondary tabular-nums">45</td><td class="py-2.5 font-body text-body-sm font-semibold text-text-primary text-right tabular-nums">94%</td></tr><tr><td class="py-2.5 font-body text-body-sm font-medium text-text-primary">HMJ Teknik Elektro</td><td class="py-2.5 font-body text-body-sm text-text-secondary tabular-nums">36</td><td class="py-2.5 font-body text-body-sm text-text-secondary tabular-nums">33</td><td class="py-2.5 font-body text-body-sm font-semibold text-text-primary text-right tabular-nums">92%</td></tr></tbody></table></div></div></section></div></main></div><div id="toast-banner" hidden class="fixed bottom-6 right-6 z-50 bg-text-primary text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3"><span class="material-symbols-outlined text-success text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span><span id="toast-text" data-design-text-token="body-sm" class="font-body text-body-sm font-medium">Data transparansi berhasil disinkronkan.</span></div>
+  <script>
+    function showToast(msg) {
+      var toast = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = msg;
+      toast.hidden = false;
+      setTimeout(function () { toast.hidden = true; }, 3500);
+    }
+
+    document.getElementById('admin-role-switcher').addEventListener('change', function (e) {
+      var val = e.target.value;
+      document.getElementById('header-active-unit').querySelector('span:last-child').textContent = val;
+      document.getElementById('sidebar-role-caption').textContent = 'Admin ' + val;
+    });
+
+    document.getElementById('btn-publish-public').addEventListener('click', function () {
+      showToast('Statistik periode ' + document.getElementById('periode-filter').value + ' disinkronkan ke halaman Transparansi User.');
+    });
+
+    document.getElementById('toggle-public-transparency').addEventListener('change', function (e) {
+      showToast(e.target.checked ? 'Panel Transparansi Publik diaktifkan di portal user.' : 'Panel Transparansi Publik disembunyikan sementara.');
+    });
+  </script>
+</body></html>

@@ -7,7 +7,6 @@ import {
   useRef,
   useState,
 } from "react";
-import PortalFooter from "@/components/portal/Footer";
 import { useRouter } from "next/navigation";
 
 export default function VerifikasiOtpPage() {
@@ -336,7 +335,6 @@ export default function VerifikasiOtpPage() {
           </div>
         </section>
       </main>
-      <PortalFooter className="" />
     </div>
   );
 }

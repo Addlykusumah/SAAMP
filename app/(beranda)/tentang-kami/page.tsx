@@ -1,11 +1,11 @@
-import { GoLink } from "@/components/nav";
 import BerandaHeader from "@/components/beranda/Header";
+import BerandaFooter from "@/components/beranda/Footer";
 
 export default function TentangKamiPage() {
   return (
     <div className="min-h-[1024px] flex flex-col">
-      <title>{"Tentang Kami — SAAMP POLINEMA"}</title>
-      <BerandaHeader active="Tentang Kami" brand="saamp" />
+      <title>{"Tentang Kami — SIAR POLINEMA"}</title>
+      <BerandaHeader active="Tentang Kami" layout="portal" />
       <main id="top" className="flex-1">
         <section className="bg-light-surface-container-low border-b border-light-outline-variant/50 py-14 lg:py-20">
           <div className="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
@@ -25,7 +25,7 @@ export default function TentangKamiPage() {
                 Satu Pintu Resmi untuk Suara Mahasiswa POLINEMA
               </h1>
               <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-                SAAMP (Saluran Aspirasi Mahasiswa) hadir menyatukan informasi advokasi dan penyampaian keluhan
+                SIAR (Sistem Informasi Aspirasi & Respon) hadir menyatukan informasi advokasi dan penyampaian keluhan
                 mahasiswa POLINEMA. Mahasiswa dapat mengirim aspirasi anonim terverifikasi dan memantau
                 progresnya bersama BEM serta HMJ secara terbuka hingga tuntas.
               </p>
@@ -115,7 +115,7 @@ export default function TentangKamiPage() {
                       </h3>
                       <p className="font-body text-body-sm text-light-on-surface-variant">
                         Pantau progres dengan kode tiket unik (mis.{" "}
-                        <span className="font-mono text-mono-md text-light-primary">SAAMP-0142</span>) dan
+                        <span className="font-mono text-mono-md text-light-primary">SIAR-0142</span>) dan
                         balasan dua arah.
                       </p>
                     </div>
@@ -132,7 +132,7 @@ export default function TentangKamiPage() {
                 Arah &amp; Komitmen
               </span>
               <h2 className="font-headline text-headline-lg text-light-on-surface text-balance">
-                Visi &amp; Misi SAAMP POLINEMA
+                Visi &amp; Misi SIAR POLINEMA
               </h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
@@ -301,7 +301,7 @@ export default function TentangKamiPage() {
             <div className="text-center max-w-2xl mx-auto flex flex-col gap-gutter-xs">
               <span className="font-label text-label-md text-light-primary uppercase">Alur Transparan</span>
               <h2 className="font-headline text-headline-lg text-light-on-surface text-balance">
-                Cara Kerja Sistem SAAMP
+                Cara Kerja Sistem SIAR
               </h2>
               <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
                 Empat tahapan terstruktur dari pengiriman aspirasi hingga publikasi hasil di papan
@@ -341,7 +341,7 @@ export default function TentangKamiPage() {
                   <h3 className="font-title text-title-md text-light-on-surface">Terima Kode Tiket</h3>
                   <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
                     Dapatkan kode tiket unik (mis.{" "}
-                    <span className="font-mono text-mono-md text-light-primary">SAAMP-0142</span>) yang bisa
+                    <span className="font-mono text-mono-md text-light-primary">SIAR-0142</span>) yang bisa
                     diunduh untuk memantau linimasa status secara real-time.
                   </p>
                 </div>
@@ -411,7 +411,7 @@ export default function TentangKamiPage() {
                     Cek Keaslian Tautan &amp; QR
                   </h3>
                   <p className="font-body text-body-sm text-light-on-surface-variant">
-                    Pastikan QR PKKMB, Tenda Advokasi, dan tautan yang diakses berasal dari domain resmi SAAMP
+                    Pastikan QR PKKMB, Tenda Advokasi, dan tautan yang diakses berasal dari domain resmi SIAR
                     POLINEMA.
                   </p>
                 </div>
@@ -457,36 +457,6 @@ export default function TentangKamiPage() {
                     Sekretariat Bersama Tenda Advokasi BEM &amp; HMJ POLINEMA
                   </p>
                 </div>
-                <div className="flex items-center gap-gutter-sm">
-                  <button
-                    type="button"
-                    aria-label="Instagram resmi BEM POLINEMA"
-                    className="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:bg-light-primary-tint hover:text-light-primary transition-colors duration-state-change"
-                  >
-                    <span className="material-symbols-outlined text-[20px]">photo_camera</span>
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="WhatsApp Informasi Tenda Advokasi"
-                    className="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:bg-light-primary-tint hover:text-light-primary transition-colors duration-state-change"
-                  >
-                    <span className="material-symbols-outlined text-[20px]">chat</span>
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Portal Cek Keaslian Tautan"
-                    className="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:bg-light-primary-tint hover:text-light-primary transition-colors duration-state-change"
-                  >
-                    <span className="material-symbols-outlined text-[20px]">language</span>
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Kanal Video Informasi"
-                    className="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:bg-light-primary-tint hover:text-light-primary transition-colors duration-state-change"
-                  >
-                    <span className="material-symbols-outlined text-[20px]">smart_display</span>
-                  </button>
-                </div>
               </header>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
                 <div className="flex items-start gap-gutter-md">
@@ -498,10 +468,10 @@ export default function TentangKamiPage() {
                       Email Resmi
                     </span>
                     <a
-                      href="mailto:advokasi@saamp.polinema.ac.id"
+                      href="mailto:advokasi@siar.polinema.ac.id"
                       className="font-title text-title-md text-light-primary hover:underline"
                     >
-                      advokasi@saamp.polinema.ac.id
+                      advokasi@siar.polinema.ac.id
                     </a>
                     <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
                       Koordinasi resmi &amp; pertanyaan prosedur
@@ -545,51 +515,7 @@ export default function TentangKamiPage() {
           </div>
         </section>
       </main>
-      <footer className="bg-light-surface-container-lowest border-t border-light-outline-variant/60 py-gutter-xl">
-        <div className="max-w-[1200px] mx-auto px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
-          <div className="flex flex-col gap-1">
-            <span className="font-title text-title-md text-light-primary">SAAMP POLINEMA</span>
-            <span className="font-body text-body-sm text-light-on-surface-variant">
-              © 2026 Saluran Aspirasi Mahasiswa BEM &amp; HMJ POLINEMA.
-            </span>
-          </div>
-          <nav aria-label="Navigasi Footer" className="flex flex-wrap items-center gap-gutter-lg">
-            <GoLink
-              href="/beranda"
-              className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
-            >
-              Beranda
-            </GoLink>
-            <GoLink
-              href="/pengaduan/langkah-1"
-              className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
-            >
-              Buat Pengaduan
-            </GoLink>
-            <GoLink
-              href="/lacak-status"
-              className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
-            >
-              Lacak Pengaduan
-            </GoLink>
-            <GoLink
-              href="/panduan"
-              className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
-            >
-              Panduan
-            </GoLink>
-            <GoLink
-              href="/kilas-berita"
-              className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
-            >
-              Kilas Berita
-            </GoLink>
-            <GoLink href="/tentang-kami" className="font-label text-label-lg text-light-primary">
-              Tentang Kami
-            </GoLink>
-          </nav>
-        </div>
-      </footer>
+      <BerandaFooter />
     </div>
   );
 }

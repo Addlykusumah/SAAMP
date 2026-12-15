@@ -2,23 +2,58 @@
 
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import PortalHeader from "@/components/portal/Header";
-import PortalFooter from "@/components/portal/Footer";
 import { cx } from "@/lib/cx";
 
 const PROGRESS: Record<string, string> = { "BEM-2025-0842": "75%", "ADU-2025-0842": "80%" };
+
+type ChatMessage = {
+  id: number;
+  from: "pengelola" | "pelapor";
+  author: string;
+  time: string;
+  text: string;
+};
+
+const INITIAL_MESSAGES: ChatMessage[] = [
+  {
+    id: 1,
+    from: "pengelola",
+    author: "Pengelola (Advokesma BEM)",
+    time: "13 Mei, 16:10",
+    text: "Halo, terima kasih atas laporannya. Apakah kendala AC terjadi di seluruh lantai 3 atau hanya di ruang 302 dan 304?",
+  },
+  {
+    id: 2,
+    from: "pelapor",
+    author: "Pelapor (Anonim)",
+    time: "13 Mei, 17:02",
+    text: "Hanya di ruang 302 dan 304 kak, proyektor di 302 juga layarnya berkedip saat dipakai kuliah siang.",
+  },
+  {
+    id: 3,
+    from: "pengelola",
+    author: "Pengelola (Advokesma BEM)",
+    time: "15 Mei, 14:22",
+    text: "Baik, catatan sudah kami teruskan ke teknisi Sarpras. Besok akan dilakukan pengecekan langsung.",
+  },
+];
 
 export default function LacakStatusPage() {
   const [ticketInput, setTicketInput] = useState("BEM-2025-0842");
   const [ticket, setTicket] = useState("BEM-2025-0842");
   const [progress, setProgress] = useState("75%");
   const [flash, setFlash] = useState(false);
+
+  const [chatOpen, setChatOpen] = useState(false);
+  const [showBadge, setShowBadge] = useState(true);
+  const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
   const [reply, setReply] = useState("");
-  const [messages, setMessages] = useState<string[]>([]);
   const chatRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (messages.length) chatRef.current?.scrollTo({ top: chatRef.current.scrollHeight });
-  }, [messages]);
+    if (!chatOpen) return;
+    chatRef.current?.scrollTo({ top: chatRef.current.scrollHeight });
+  }, [chatOpen, messages.length]);
 
   const handleTrack = (e: FormEvent) => {
     e.preventDefault();
@@ -30,10 +65,19 @@ export default function LacakStatusPage() {
     setTimeout(() => setFlash(false), 800);
   };
 
+  const openChat = () => {
+    setChatOpen((open) => !open);
+    setShowBadge(false);
+  };
+
   const handleReply = (e: FormEvent) => {
     e.preventDefault();
-    if (!reply.trim()) return;
-    setMessages((list) => [...list, reply.trim()]);
+    const text = reply.trim();
+    if (!text) return;
+    setMessages((list) => [
+      ...list,
+      { id: Date.now(), from: "pelapor", author: "Pelapor (Anonim)", time: "Baru saja", text },
+    ]);
     setReply("");
   };
 
@@ -263,7 +307,7 @@ export default function LacakStatusPage() {
                 <p className="font-title-md text-title-md text-on-primary-fixed">Dalam Tindak Lanjut</p>
               </div>
             </div>
-            <div className="relative flex md:flex-col items-center md:text-center gap-4 md:gap-3 p-4 rounded-xl bg-surface-container-low border border-outline-variant/50 opacity-75">
+            <div className="relative flex md:flex-col items-center md:text-center gap-4 md:gap-3 p-4 rounded-xl bg-surface-container-low border border-outline-variant/50">
               <div className="w-12 h-12 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center shrink-0">
                 <span className="material-symbols-outlined">task_alt</span>
               </div>
@@ -276,180 +320,206 @@ export default function LacakStatusPage() {
             </div>
           </div>
         </section>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <section className="lg:col-span-7 bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-[0_10px_30px_-10px_rgba(0,87,194,0.12)]">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="font-title-lg text-title-lg text-on-surface">
-                Timeline Aktivitas &amp; Riwayat Pembaruan
-              </h3>
-              <span className="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low px-3 py-1 rounded-full">
-                4 Aktivitas
+        <section className="bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-[0_10px_30px_-10px_rgba(0,87,194,0.12)]">
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="font-title-lg text-title-lg text-on-surface">
+              Timeline Aktivitas &amp; Riwayat Pembaruan
+            </h3>
+            <span className="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low px-3 py-1 rounded-full">
+              4 Aktivitas
+            </span>
+          </div>
+          <div className="relative pl-6 space-y-8 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-outline-variant">
+            <div className="relative">
+              <span className="absolute -left-6 top-1 w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center ring-4 ring-surface-container-lowest">
+                <span className="material-symbols-outlined text-[14px]">engineering</span>
               </span>
-            </div>
-            <div className="relative pl-6 space-y-8 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-outline-variant">
-              <div className="relative">
-                <span className="absolute -left-6 top-1 w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center ring-4 ring-surface-container-lowest">
-                  <span className="material-symbols-outlined text-[14px]">engineering</span>
-                </span>
-                <div className="bg-surface-container-low rounded-xl p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                    <span className="font-title-md text-title-md text-on-surface">
-                      Koordinasi dengan Bagian Sarpras Kampus
-                    </span>
-                    <span className="font-label-sm text-label-sm text-primary">15 Mei 2025, 14:20 WIB</span>
-                  </div>
-                  <p className="font-body-md text-body-md text-on-surface-variant">
-                    Tim Advokasi BEM telah menyerahkan surat tindak lanjut dan teknisi dijadwalkan memeriksa
-                    ruang GKB 302 &amp; 304 pada 16 Mei 2025.
-                  </p>
-                </div>
-              </div>
-              <div className="relative">
-                <span className="absolute -left-6 top-1 w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center ring-4 ring-surface-container-lowest">
-                  <span className="material-symbols-outlined text-[14px]">settings</span>
-                </span>
-                <div className="bg-surface-container-low rounded-xl p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                    <span className="font-title-md text-title-md text-on-surface">
-                      Pengaduan Sedang Diproses
-                    </span>
-                    <span className="font-label-sm text-label-sm text-on-surface-variant">
-                      13 Mei 2025, 16:05 WIB
-                    </span>
-                  </div>
-                  <p className="font-body-md text-body-md text-on-surface-variant">
-                    Laporan didisposisikan ke Departemen Advokasi &amp; Kesejahteraan Mahasiswa (Advokesma)
-                    BEM Universitas.
-                  </p>
-                </div>
-              </div>
-              <div className="relative">
-                <span className="absolute -left-6 top-1 w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center ring-4 ring-surface-container-lowest">
-                  <span className="material-symbols-outlined text-[14px]">fact_check</span>
-                </span>
-                <div className="bg-surface-container-low rounded-xl p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                    <span className="font-title-md text-title-md text-on-surface">
-                      Verifikasi Kelengkapan Bukti
-                    </span>
-                    <span className="font-label-sm text-label-sm text-on-surface-variant">
-                      12 Mei 2025, 13:15 WIB
-                    </span>
-                  </div>
-                  <p className="font-body-md text-body-md text-on-surface-variant">
-                    Admin HMJ Teknik Informatika telah memverifikasi foto lampiran dan lokasi ruangan yang
-                    dilaporkan.
-                  </p>
-                </div>
-              </div>
-              <div className="relative">
-                <span className="absolute -left-6 top-1 w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center ring-4 ring-surface-container-lowest">
-                  <span className="material-symbols-outlined text-[14px]">mark_email_read</span>
-                </span>
-                <div className="bg-surface-container-low rounded-xl p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                    <span className="font-title-md text-title-md text-on-surface">
-                      Pengaduan Diterima Sistem
-                    </span>
-                    <span className="font-label-sm text-label-sm text-on-surface-variant">
-                      12 Mei 2025, 09:45 WIB
-                    </span>
-                  </div>
-                  <p className="font-body-md text-body-md text-on-surface-variant">
-                    Tiket{" "}
-                    <span className="font-semibold text-on-surface" id="timeline-ticket-code">
-                      {ticket}
-                    </span>{" "}
-                    berhasil dibuat secara anonim dan masuk ke antrean verifikasi.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-          <section className="lg:col-span-5 bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-[0_10px_30px_-10px_rgba(0,87,194,0.12)] flex flex-col">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-primary">forum</span>
-                <h3 className="font-title-lg text-title-lg text-on-surface">Balasan Anonim</h3>
-              </div>
-              <span className="inline-flex items-center gap-1 font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container">
-                <span className="material-symbols-outlined text-[14px]">lock</span>
-                <span>Identitas Terlindungi</span>
-              </span>
-            </div>
-            <p className="font-body-sm text-body-sm text-on-surface-variant mb-4">
-              Gunakan ruang ini untuk berkomunikasi langsung dengan pengelola BEM/HMJ tanpa mengungkap
-              identitas Anda.
-            </p>
-            <div
-              className="flex-1 space-y-4 overflow-y-auto max-h-96 pr-1 mb-4"
-              id="chat-messages"
-              ref={chatRef}
-            >
-              <div className="flex flex-col items-start">
-                <span className="font-label-sm text-label-sm text-primary mb-1">
-                  Pengelola (Advokesma BEM) • 13 Mei, 16:10
-                </span>
-                <div className="bg-surface-container-low text-on-surface rounded-xl rounded-tl-none p-3.5 max-w-[85%] font-body-md text-body-md">
-                  Halo, terima kasih atas laporannya. Apakah kendala AC terjadi di seluruh lantai 3 atau hanya
-                  di ruang 302 dan 304?
-                </div>
-              </div>
-              <div className="flex flex-col items-end">
-                <span className="font-label-sm text-label-sm text-on-surface-variant mb-1">
-                  Pelapor (Anonim) • 13 Mei, 17:02
-                </span>
-                <div className="bg-primary text-on-primary rounded-xl rounded-tr-none p-3.5 max-w-[85%] font-body-md text-body-md">
-                  Hanya di ruang 302 dan 304 kak, proyektor di 302 juga layarnya berkedip saat dipakai kuliah
-                  siang.
-                </div>
-              </div>
-              <div className="flex flex-col items-start">
-                <span className="font-label-sm text-label-sm text-primary mb-1">
-                  Pengelola (Advokesma BEM) • 15 Mei, 14:22
-                </span>
-                <div className="bg-surface-container-low text-on-surface rounded-xl rounded-tl-none p-3.5 max-w-[85%] font-body-md text-body-md">
-                  Baik, catatan sudah kami teruskan ke teknisi Sarpras. Besok akan dilakukan pengecekan
-                  langsung.
-                </div>
-              </div>
-              {messages.map((message, index) => (
-                <div key={index} className="flex flex-col items-end">
-                  <span className="font-label-sm text-label-sm text-on-surface-variant mb-1">
-                    Pelapor (Anonim) • Baru saja
+              <div className="bg-surface-container-low rounded-xl p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span className="font-title-md text-title-md text-on-surface">
+                    Koordinasi dengan Bagian Sarpras Kampus
                   </span>
-                  <div className="bg-primary text-on-primary rounded-xl rounded-tr-none p-3.5 max-w-[85%] font-body-md text-body-md">
-                    {message}
-                  </div>
+                  <span className="font-label-sm text-label-sm text-primary">15 Mei 2025, 14:20 WIB</span>
                 </div>
-              ))}
+                <p className="font-body-md text-body-md text-on-surface-variant">
+                  Tim Advokasi BEM telah menyerahkan surat tindak lanjut dan teknisi dijadwalkan memeriksa
+                  ruang GKB 302 &amp; 304 pada 16 Mei 2025.
+                </p>
+              </div>
             </div>
-            <form
-              className="mt-auto pt-3 border-t border-surface-container flex gap-2"
-              id="reply-form"
-              onSubmit={handleReply}
-            >
-              <input
-                className="flex-1 px-4 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-                id="reply-input"
-                placeholder="Tulis balasan anonim..."
-                required
-                type="text"
-                value={reply}
-                onChange={(e) => setReply(e.target.value)}
-              />
-              <button
-                className="px-4 py-2.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container active:scale-95 transition-all flex items-center gap-1.5"
-                type="submit"
-              >
-                <span>Kirim</span>
-                <span className="material-symbols-outlined text-[18px]">send</span>
-              </button>
-            </form>
-          </section>
-        </div>
+            <div className="relative">
+              <span className="absolute -left-6 top-1 w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center ring-4 ring-surface-container-lowest">
+                <span className="material-symbols-outlined text-[14px]">settings</span>
+              </span>
+              <div className="bg-surface-container-low rounded-xl p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span className="font-title-md text-title-md text-on-surface">
+                    Pengaduan Sedang Diproses
+                  </span>
+                  <span className="font-label-sm text-label-sm text-on-surface-variant">
+                    13 Mei 2025, 16:05 WIB
+                  </span>
+                </div>
+                <p className="font-body-md text-body-md text-on-surface-variant">
+                  Laporan didisposisikan ke Departemen Advokasi &amp; Kesejahteraan Mahasiswa (Advokesma)
+                  BEM Universitas.
+                </p>
+              </div>
+            </div>
+            <div className="relative">
+              <span className="absolute -left-6 top-1 w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center ring-4 ring-surface-container-lowest">
+                <span className="material-symbols-outlined text-[14px]">fact_check</span>
+              </span>
+              <div className="bg-surface-container-low rounded-xl p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span className="font-title-md text-title-md text-on-surface">
+                    Verifikasi Kelengkapan Bukti
+                  </span>
+                  <span className="font-label-sm text-label-sm text-on-surface-variant">
+                    12 Mei 2025, 13:15 WIB
+                  </span>
+                </div>
+                <p className="font-body-md text-body-md text-on-surface-variant">
+                  Admin HMJ Teknik Informatika telah memverifikasi foto lampiran dan lokasi ruangan yang
+                  dilaporkan.
+                </p>
+              </div>
+            </div>
+            <div className="relative">
+              <span className="absolute -left-6 top-1 w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center ring-4 ring-surface-container-lowest">
+                <span className="material-symbols-outlined text-[14px]">mark_email_read</span>
+              </span>
+              <div className="bg-surface-container-low rounded-xl p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span className="font-title-md text-title-md text-on-surface">
+                    Pengaduan Diterima Sistem
+                  </span>
+                  <span className="font-label-sm text-label-sm text-on-surface-variant">
+                    12 Mei 2025, 09:45 WIB
+                  </span>
+                </div>
+                <p className="font-body-md text-body-md text-on-surface-variant">
+                  Tiket{" "}
+                  <span className="font-semibold text-on-surface" id="timeline-ticket-code">
+                    {ticket}
+                  </span>{" "}
+                  berhasil dibuat secara anonim dan masuk ke antrean verifikasi.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
-      <PortalFooter active="Lacak Pengaduan" />
+
+      {/* Floating chat bubble & expandable panel */}
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+        <div
+          id="chat-widget-panel"
+          className={cx(
+            "w-[360px] max-w-[calc(100vw-2rem)] bg-surface-container-lowest rounded-2xl shadow-[0_20px_40px_-15px_rgba(0,87,194,0.16)] border border-outline-variant/40 overflow-hidden",
+            !chatOpen && "hidden",
+          )}
+        >
+          <div className="bg-primary text-on-primary px-5 py-4 flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <span className="material-symbols-outlined text-[20px]">forum</span>
+              <div>
+                <h3 className="font-title-md text-title-md leading-tight">Chat Pengelola</h3>
+                <p className="font-body-sm text-body-sm text-primary-fixed flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[13px]">lock</span>
+                  <span>Identitas Terlindungi</span>
+                </p>
+              </div>
+            </div>
+            <button
+              aria-label="Tutup chat"
+              className="p-1.5 rounded-lg hover:bg-primary-container transition-colors text-on-primary"
+              id="chat-close-btn"
+              type="button"
+              onClick={() => setChatOpen(false)}
+            >
+              <span className="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <div
+            className="p-4 space-y-3.5 overflow-y-auto max-h-80 bg-surface"
+            id="chat-messages"
+            ref={chatRef}
+            aria-live="polite"
+          >
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={cx(
+                  "flex flex-col",
+                  message.from === "pelapor" ? "items-end" : "items-start",
+                )}
+              >
+                <span
+                  className={cx(
+                    "font-label-sm text-label-sm mb-1",
+                    message.from === "pelapor" ? "text-on-surface-variant" : "text-primary",
+                  )}
+                >
+                  {message.author} • {message.time}
+                </span>
+                <div
+                  className={cx(
+                    "p-3 max-w-[85%] font-body-sm text-body-sm rounded-xl",
+                    message.from === "pelapor"
+                      ? "bg-primary text-on-primary rounded-tr-none"
+                      : "bg-surface-container-lowest text-on-surface rounded-tl-none border border-outline-variant/30",
+                  )}
+                >
+                  {message.text}
+                </div>
+              </div>
+            ))}
+          </div>
+          <form
+            className="p-3 bg-surface-container-lowest border-t border-surface-container flex gap-2"
+            id="reply-form"
+            onSubmit={handleReply}
+          >
+            <input
+              className="flex-1 px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+              id="reply-input"
+              placeholder="Tulis pesan..."
+              required
+              type="text"
+              value={reply}
+              onChange={(e) => setReply(e.target.value)}
+            />
+            <button
+              aria-label="Kirim pesan"
+              className="px-3.5 py-2 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container active:scale-95 transition-all flex items-center justify-center"
+              type="submit"
+            >
+              <span className="material-symbols-outlined text-[18px]">send</span>
+            </button>
+          </form>
+        </div>
+        <button
+          aria-expanded={chatOpen}
+          aria-label={chatOpen ? "Tutup chat pengelola" : "Buka chat pengelola"}
+          className="relative w-14 h-14 rounded-full bg-primary text-on-primary hover:bg-primary-container active:scale-95 transition-all duration-200 shadow-[0_20px_40px_-15px_rgba(0,87,194,0.16)] flex items-center justify-center"
+          id="chat-bubble-btn"
+          type="button"
+          onClick={openChat}
+        >
+          <span className="material-symbols-outlined text-[24px]" id="chat-bubble-icon">
+            {chatOpen ? "close" : "chat"}
+          </span>
+          {showBadge && (
+            <span
+              className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-error text-on-error font-label-sm text-label-sm flex items-center justify-center shadow-sm"
+              id="chat-badge"
+            >
+              2
+            </span>
+          )}
+        </button>
+      </div>
     </div>
   );
 }

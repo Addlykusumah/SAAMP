@@ -1,11 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import { GoButton } from "@/components/nav";
 import PortalHeader from "@/components/portal/Header";
-import PortalFooter from "@/components/portal/Footer";
 import StepIndicator from "@/components/portal/tepIndicator";
 import { cx } from "@/lib/cx";
+import { useComplaintDraft } from "@/lib/complaint-draft";
 
 const CATEGORIES = [
   {
@@ -42,7 +41,8 @@ const CATEGORIES = [
 ];
 
 export default function PilihKategoriPage() {
-  const [selected, setSelected] = useState("Fasilitas Kampus");
+  const { draft, update } = useComplaintDraft();
+  const selected = draft.kategori;
 
   return (
     <div className="bg-background text-on-background font-body-md text-body-md min-h-screen flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed isolate">
@@ -99,7 +99,7 @@ export default function PilihKategoriPage() {
                   )}
                   key={c.name}
                   aria-checked={active}
-                  onClick={() => setSelected(c.name)}
+                  onClick={() => update({ kategori: c.name })}
                 >
                   <div>
                     <div className="flex items-start justify-between mb-4">
@@ -162,7 +162,6 @@ export default function PilihKategoriPage() {
           </div>
         </section>
       </main>
-      <PortalFooter active="Buat Pengaduan" />
     </div>
   );
 }

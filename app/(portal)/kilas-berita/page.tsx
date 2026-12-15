@@ -3,15 +3,14 @@
 import { useState } from "react";
 import { GoLink } from "@/components/nav";
 import PortalHeader from "@/components/portal/Header";
-import PortalFooter from "@/components/portal/Footer";
 import { cx } from "@/lib/cx";
 
 const NEWS = [
   {
     category: "Fasilitas Kampus",
     badge: "bg-primary-fixed text-on-primary-fixed-variant",
-    badgeText: "Fasilitas Kampus",
-    date: "14 Mei 2025",
+    badgeText: "Fasilitas Kampuxs",
+    date: "14 Oktober 2026",
     title: "Tindak Lanjut Pengaduan AC & Wi-Fi Gedung Kuliah Bersama Rampung 100%",
     text: "Menindaklanjuti 42 laporan mahasiswa melalui portal, tim sarana prasarana kampus bersama BEM telah menyelesaikan peremajaan 18 unit pendingin ruangan dan penambahan titik akses Wi-Fi di lantai 2 hingga 4.",
     image:
@@ -22,7 +21,7 @@ const NEWS = [
     category: "Advokasi BEM",
     badge: "bg-tertiary-fixed text-on-tertiary-fixed-variant",
     badgeText: "Advokasi BEM",
-    date: "11 Mei 2025",
+    date: "20 November 2026",
     title: "Audiensi Keringanan UKT Semester Gasal: 185 Mahasiswa Disetujui",
     text: "Departemen Advokasi Kesejahteraan Mahasiswa BEM berhasil mengawal pengajuan peninjauan ulang UKT bagi mahasiswa terdampak kondisi ekonomi keluarga dengan tingkat persetujuan mencapai 92%.",
     image:
@@ -33,7 +32,7 @@ const NEWS = [
     category: "Transparansi",
     badge: "bg-secondary-fixed text-on-secondary-fixed-variant",
     badgeText: "Transparansi",
-    date: "08 Mei 2025",
+    date: "25 November 2026",
     title: "Laporan Kinerja Triwulan I: 312 Tiket Pengaduan Terselesaikan",
     text: "Publikasi resmi rekapitulasi penanganan aspirasi mahasiswa periode Januari–Maret 2025. Rata-rata waktu respons awal kini meningkat menjadi kurang dari 24 jam kerja.",
     image:
@@ -44,7 +43,7 @@ const NEWS = [
     category: "Kegiatan HMJ",
     badge: "bg-primary-fixed text-on-primary-fixed-variant",
     badgeText: "Kegiatan HMJ",
-    date: "04 Mei 2025",
+    date: "1 Desember 2026",
     title: "Serap Aspirasi HMJ Teknik Informatika: Evaluasi Kurikulum & Lab",
     text: "Himpunan Mahasiswa Jurusan menggelar forum terbuka bersama Ketua Program Studi untuk membahas pembaruan perangkat lunak laboratorium serta penyesuaian jadwal praktikum.",
     image:
@@ -55,7 +54,7 @@ const NEWS = [
     category: "Fasilitas Kampus",
     badge: "bg-primary-fixed text-on-primary-fixed-variant",
     badgeText: "Fasilitas Kampus",
-    date: "29 April 2025",
+    date: "10 Desember 2026",
     title: "Penambahan Penerangan & CCTV Area Parkir Selatan Resmi Beroperasi",
     text: "Sebagai respons atas keluhan keamanan mahasiswa kelas malam, pihak rektorat telah memasang 12 lampu sorot LED dan 6 kamera pengawas baru di area parkir selatan.",
     image:
@@ -66,7 +65,7 @@ const NEWS = [
     category: "Advokasi BEM",
     badge: "bg-tertiary-fixed text-on-tertiary-fixed-variant",
     badgeText: "Advokasi BEM",
-    date: "25 April 2025",
+    date: "15 Desember 2026",
     title: "Jam Operasional Perpustakaan Pusat Diperpanjang Hingga Pukul 21.00 WIB",
     text: "Usulan ratusan mahasiswa tingkat akhir melalui petisi portal pengaduan resmi disetujui. Perpustakaan kini buka lebih lama pada hari Senin hingga Jumat untuk mendukung penyusunan tugas akhir.",
     image:
@@ -297,7 +296,6 @@ export default function KilasBeritaPage() {
           </nav>
         </section>
       </main>
-      <PortalFooter active="Kilas Berita" className="" />
     </div>
   );
 }

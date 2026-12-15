@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AuthButton, GoLink } from "@/components/nav";
+import { GoLink } from "@/components/nav";
 import { cx } from "@/lib/cx";
 
 export default function PortalHeader({ active }: { active?: string }) {
@@ -10,17 +10,17 @@ export default function PortalHeader({ active }: { active?: string }) {
   return (
     <header className="sticky top-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-md shadow-sm">
       <div className="max-w-7xl mx-auto px-8 flex justify-between items-center h-16">
-        <GoLink className="flex items-center gap-2.5" href="/beranda">
+        <GoLink className="flex shrink-0 items-center gap-2" href="/beranda">
           <img
-            alt="Logo Resmi POLINEMA"
-            className="h-9 w-9 object-contain"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbcWXUj6lvc9wNtMZvJP6e_Fe7cgPl5VnpzXbOBQwzXfEMjr2vbDMUkGBcijmIHgOZNEDBBzvTPuDgk0OxUC-G4SSeRwMcEiaZaqXDBuyCH7tJjulUjRCQ4_u8t3odl1z13dylX8sQcaf5STRc_GDHvL73MXROZRJa8J-Guop2I-xOXEUcZwkTVpRf0-EsND7YUEqNJDbLZPYFscmxcnwo29ARzagZhy3dDijpP93jbhB1quN3ZXvB9Q"
+            src="/images/logo.png"
+            alt="Logo"
+            className="h-12 w-12 shrink-0 rounded-full object-cover"
           />
-          <span className="text-title-lg font-title-lg text-primary font-bold tracking-tight">
-            Portal Pengaduan BEM &amp; HMJ
+          <span className="font-title-md text-[15px] font-semibold leading-6 text-[#003C9F]">
+            Sistem Informasi Aspirasi &amp; Respon
           </span>
         </GoLink>
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden md:flex items-center gap-6 xl:translate-x-8">
           <GoLink
             href="/beranda"
             className={cx(
@@ -77,6 +77,28 @@ export default function PortalHeader({ active }: { active?: string }) {
             Kilas Berita
           </GoLink>
           <GoLink
+            href="/Kalender"
+            className={cx(
+              "font-label-lg text-label-lg hover:text-primary transition-colors duration-200",
+              active === "Kalender"
+                ? "text-primary border-b-2 border-primary pb-1"
+                : "text-on-surface-variant",
+            )}
+          >
+            Kalender
+          </GoLink>
+          <GoLink
+            href="/statistik"
+            className={cx(
+              "font-label-lg text-label-lg hover:text-primary transition-colors duration-200",
+              active === "Statistik"
+                ? "text-primary border-b-2 border-primary pb-1"
+                : "text-on-surface-variant",
+            )}
+          >
+            Statistik
+          </GoLink>
+          <GoLink
             href="/tentang-kami"
             className={cx(
               "font-label-lg text-label-lg hover:text-primary transition-colors duration-200",
@@ -89,9 +111,6 @@ export default function PortalHeader({ active }: { active?: string }) {
           </GoLink>
         </nav>
         <div className="flex items-center gap-3">
-          <AuthButton className="bg-primary text-on-primary font-label-lg text-label-lg px-5 py-2 rounded-lg hover:bg-primary-container active:scale-95 transition-all duration-200 shadow-sm">
-            Login
-          </AuthButton>
           <button
             aria-label="Menu"
             className="md:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low"
@@ -155,6 +174,24 @@ export default function PortalHeader({ active }: { active?: string }) {
           )}
         >
           Kilas Berita
+        </GoLink>
+        <GoLink
+          href="/Kalender"
+          className={cx(
+            "block font-label-lg text-label-lg py-1.5",
+            active === "Kalender" ? "text-primary" : "text-on-surface-variant",
+          )}
+        >
+          Kalender
+        </GoLink>
+        <GoLink
+          href="/statistik"
+          className={cx(
+            "block font-label-lg text-label-lg py-1.5",
+            active === "Statistik" ? "text-primary" : "text-on-surface-variant",
+          )}
+        >
+          Statistik
         </GoLink>
         <GoLink
           href="/tentang-kami"
