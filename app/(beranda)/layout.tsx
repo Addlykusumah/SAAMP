@@ -10,7 +10,15 @@ import "material-symbols/outlined.css";
 import "@/styles/beranda.css";
 import MotionEffects from "@/components/motion/MotionEffects";
 import SmoothScroll from "@/components/motion/SmoothScroll";
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
+
+export const metadata: Metadata = {
+  icons: {
+    icon: [{ url: "/images/logo.png", type: "image/png" }],
+    apple: [{ url: "/images/logo.png" }],
+  },
+};
 
 export default function BerandaLayout({ children }: { children: ReactNode }) {
   return (
