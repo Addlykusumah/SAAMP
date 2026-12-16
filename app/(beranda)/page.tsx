@@ -333,7 +333,7 @@ export default function BerandaTamuPage() {
                     <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                       calendar_today
                     </span>
-                    <span className="font-body text-body-sm">12 Mei 2025</span>
+                    <span className="font-body text-body-sm">12 November 2026</span>
                   </div>
                   <h3 className="font-title text-title-lg text-light-on-surface">
                     Audiensi BEM dengan Rektorat Terkait Perbaikan Fasilitas Wi-Fi...
@@ -364,7 +364,7 @@ export default function BerandaTamuPage() {
                     <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                       calendar_today
                     </span>
-                    <span className="font-body text-body-sm">8 Mei 2025</span>
+                    <span className="font-body text-body-sm">20 November 2026</span>
                   </div>
                   <h3 className="font-title text-title-lg text-light-on-surface">
                     HMJ Teknik Informatika Selesaikan Jadwal Ulang Praktikum Semester
@@ -395,7 +395,7 @@ export default function BerandaTamuPage() {
                     <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                       calendar_today
                     </span>
-                    <span className="font-body text-body-sm">2 Mei 2025</span>
+                    <span className="font-body text-body-sm">15 Desember 2026</span>
                   </div>
                   <h3 className="font-title text-title-lg text-light-on-surface">
                     Laporan Transparansi Penanganan Aspirasi Triwulan I Tahun 2025
