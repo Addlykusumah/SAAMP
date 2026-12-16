@@ -366,7 +366,7 @@ export default function BerandaPage() {
                     <span className="font-body text-body-sm">20 November 2026</span>
                   </div>
                   <h3 className="font-title text-title-lg text-light-on-surface">
-                    HMJ Teknik Informatika Selesaikan Jadwal Ulang Praktikum Semester
+                    HMJ Teknologi Informasi Selesaikan Jadwal Ulang Praktikum Semester
                   </h3>
                   <p className="font-body text-body-sm text-light-on-surface-variant text-pretty flex-1">
                     Aspirasi mengenai bentrok jadwal praktikum telah dikoordinasikan bersama kepala
